@@ -64,16 +64,16 @@ public class SimulatorApplication {
 		final ChargingStation chargingStation = new ChargingStation(factory, new RectangularShape(150, 145, 15, 15), "Charging Station");
 
 		final int factoryPathResolution = factory.getPathResolution();
-		final FactoryPathFinder jgraphPahtFinder = new JGraphTDijkstraFactoryPathFinder(factory, factoryPathResolution);
-		final Robot robot1 = new Robot(factory, jgraphPahtFinder, new CircularShape(5, 5, 2), new Battery(10), "Robot 1");
-		robot1.addTargetComponent(machine1);
+		final FactoryPathFinder jgraphPathFinder = new JGraphTDijkstraFactoryPathFinder(factory, factoryPathResolution);
+		final Robot robot1 = new Robot(factory, jgraphPathFinder, new CircularShape(5, 5, 2), new Battery(10), "Robot 1");
 		robot1.addTargetComponent(machine2);
+		robot1.addTargetComponent(machine1);
 		robot1.addTargetComponent(conveyor1);
 		robot1.addTargetComponent(chargingStation);
 
 		final FactoryPathFinder customPathFinder = new CustomDijkstraFactoryPathFinder(factory, factoryPathResolution);
 		final Robot robot2 = new Robot(factory, customPathFinder, new CircularShape(45, 5, 2), new Battery(10), "Robot 2");
-		robot2.addTargetComponent(chargingStation);
+		//robot2.addTargetComponent(chargingStation);
 		robot2.addTargetComponent(machine1);
 		robot2.addTargetComponent(machine2);
 		robot2.addTargetComponent(conveyor1);

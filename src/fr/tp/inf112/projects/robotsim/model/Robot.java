@@ -19,6 +19,8 @@ public class Robot extends Component {
 	private static final Style STYLE = new ComponentStyle(RGBColor.GREEN, RGBColor.BLACK, 3.0f, null);
 
 	private static final Style BLOCKED_STYLE = new ComponentStyle(RGBColor.RED, RGBColor.BLACK, 3.0f, new float[]{4.0f});
+	
+	private static final Style LIVELOCK_STYLE = new ComponentStyle(RGBColor.ORANGE, RGBColor.BLACK, 3.0f, null);
 
 	private final Battery battery;
 	
@@ -33,10 +35,13 @@ public class Robot extends Component {
 	private transient Iterator<Position> currentPathPositionsIter;
 	
 	private transient boolean blocked;
+	private transient boolean livelocked;
 	
 	private Position blockedTargetPosition;
 	
 	private FactoryPathFinder pathFinder;
+
+	private String name;
 
 	public Robot(final Factory factory,
 				 final FactoryPathFinder pathFinder,
@@ -54,7 +59,9 @@ public class Robot extends Component {
 		this.currentPathPositionsIter = null;
 		this.speed = 5;
 		this.blocked = false;
+		this.livelocked = false;
 		this.blockedTargetPosition = null;
+		this.name = name;
 	}
 
 	@Override
@@ -121,11 +128,92 @@ public class Robot extends Component {
 	private int moveToNextPathPosition() {
 		final Motion motion = this.computeMotion();
 		
-		final int displacement = motion == null ? 0 : motion.moveToTarget();
+		int displacement = motion == null ? 0 : motion.moveToTarget();
+		
+		if (displacement != 0) {
+			this.livelocked = false;
+			this.notifyObservers();
+		} else if (this.isLivelyLocked()) {
+			this.livelocked = true;
+			this.notifyObservers();
 			
-		this.notifyObservers();
+			final Position freeNeighbouringPosition = this.findFreeNeighbouringPosition();
+
+			if (freeNeighbouringPosition != null) {
+				this.blockedTargetPosition = freeNeighbouringPosition;
+				displacement = this.moveToNextPathPosition();
+				this.computePathToCurrentTargetComponent();
+			}
+		}
 		
 		return displacement;
+	}
+
+	private Position findFreeNeighbouringPosition() {
+		// We try to avoid the other robot by the right.
+		final Position currentPosition = super.getPosition();
+		final Position nextPosition = this.blockedTargetPosition;
+
+		final int currentX = currentPosition.getxCoordinate();
+		final int currentY = currentPosition.getyCoordinate();
+		final int nextX = nextPosition.getxCoordinate();
+		final int nextY = nextPosition.getyCoordinate();
+		final int deltaX = nextX - currentX;
+		final int deltaY = nextY - currentY;
+
+		// Because we move along a grid, without diagonals, at least one is null.
+		// The other value gives us (when positive / negative) whether we are
+		// moving up, down, right or left.
+
+		Position freePosition = null;
+
+		// I use deltaX and deltaY instead of hardcoded values, because if the
+		// grid has the same length horizontally and vertically, then these
+		// values are the values the Robot should move along (better than
+		// hardcoded values).
+		if (deltaX == 0) {
+			if (deltaY > 0) {
+				// Down -> We must go left
+				freePosition = new Position(currentX - deltaY, currentY);
+			} else if (deltaY < 0) {
+				// Up -> We must go right
+				freePosition = new Position(currentX - deltaY, currentY);
+			} else {
+				// We are where we would like to be.
+				// So we don't move.
+			}
+		} else if (deltaY == 0) {
+			if (deltaX > 0) {
+				// Right -> We must go down
+				freePosition = new Position(currentX, currentY + deltaX);
+			} else if (deltaX < 0) {
+				// Left -> We must go up
+				freePosition = new Position(currentX, currentY + deltaX);
+			}
+		}
+
+		if (freePosition == null) {
+			return null;
+		}
+
+		// The position is free if there is no obstacle there.
+		// In case there is, we don't search for another position: this is the
+		// role of the other Robot to try to avoid us by going right.
+		// If none can do so, this means either we must wait because we are
+		// surrounded by robots (that will move, hopefully), or there isn't
+		// enough space to avoid each other to begin with (narrow corridor).
+		final int x = freePosition.getxCoordinate() - 1;
+		final int y = freePosition.getyCoordinate() - 1;
+		final RectangularShape shape = new RectangularShape(x, y, 2, 2);
+		if (this.getFactory().hasObstacleAt(shape)) {
+			return null;
+		}
+
+		System.out.println("Name: " + this.name);
+		System.out.println("Original position: " + currentPosition);
+		System.out.println("Next position: " + nextPosition);
+		System.out.println("New position: " + freePosition);
+		return freePosition;
 	}
 	
 	private void computePathToCurrentTargetComponent() {
@@ -142,6 +230,7 @@ public class Robot extends Component {
 			return null;
 		}
 		
+		this.blocked = false;
 		
 		final Position targetPosition = this.getTargetPosition();
 		final PositionedShape shape = new RectangularShape(targetPosition.getxCoordinate(), targetPosition.getyCoordinate(), 2, 2);
@@ -156,7 +245,7 @@ public class Robot extends Component {
 		// Reset the memorized position
 		this.blockedTargetPosition = null;
 			
-		return new Motion(this.getPosition(), targetPosition);
+		return new Motion(super.getPosition(), targetPosition);
 	}
 	
 	private Position getTargetPosition() {
@@ -167,11 +256,11 @@ public class Robot extends Component {
 	}
 	
 	public boolean isLivelyLocked() {
-	    if (blockedTargetPosition == null) {
+	    if (this.blockedTargetPosition == null) {
 	        return false;
 	    }
 			
-	    final Component otherComponent = getFactory().getMobileComponentAt(blockedTargetPosition, this);
+	    final Component otherComponent = this.getFactory().getMobileComponentAt(blockedTargetPosition, this);
 
 	    if (otherComponent instanceof Robot)  {
 		    return getPosition().equals(((Robot) otherComponent).getBlockedTargetPosition());
@@ -191,6 +280,7 @@ public class Robot extends Component {
 	
 	@Override
 	public Style getStyle() {
-		return this.blocked ? BLOCKED_STYLE : STYLE;
+		final Style STYLE = this.name == "Robot 1" ? new ComponentStyle(RGBColor.GREEN, RGBColor.BLACK, 3.0f, null) : new ComponentStyle(RGBColor.BLUE, RGBColor.BLACK, 3.0f, null);
+		return this.livelocked ? LIVELOCK_STYLE : (this.blocked ? BLOCKED_STYLE : STYLE);
 	}
 }
