@@ -33,38 +33,38 @@ public class Factory extends Component implements Canvas, Observable {
 		super(null, new RectangularShape(0, 0, width, height), name);
 		
 		this.pathResolution = pathResolution;
-		components = new ArrayList<>();
-		observers = null;
-		simulationStarted = false;
+		this.components = new ArrayList<>();
+		this.observers = null;
+		this.simulationStarted = false;
 	}
 	
 	protected List<Observer> getObservers() {
-		if (observers == null) {
-			observers = new ArrayList<>();
+		if (this.observers == null) {
+			this.observers = new ArrayList<>();
 		}
 		
-		return observers;
+		return this.observers;
 	}
 
 	@Override
 	public boolean addObserver(Observer observer) {
-		return getObservers().add(observer);
+		return this.getObservers().add(observer);
 	}
 
 	@Override
 	public boolean removeObserver(Observer observer) {
-		return getObservers().remove(observer);
+		return this.getObservers().remove(observer);
 	}
 	
 	protected void notifyObservers() {
-		for (final Observer observer : getObservers()) {
+		for (final Observer observer : this.getObservers()) {
 			observer.modelChanged();
 		}
 	}
 	
 	public boolean addComponent(final Component component) {
-		if (components.add(component)) {
-			notifyObservers();
+		if (this.components.add(component)) {
+			this.notifyObservers();
 			
 			return true;
 		}
@@ -73,8 +73,8 @@ public class Factory extends Component implements Canvas, Observable {
 	}
 
 	public boolean removeComponent(final Component component) {
-		if (components.remove(component)) {
-			notifyObservers();
+		if (this.components.remove(component)) {
+			this.notifyObservers();
 			
 			return true;
 		}
@@ -83,17 +83,17 @@ public class Factory extends Component implements Canvas, Observable {
 	}
 
 	protected List<Component> getComponents() {
-		return components;
+		return this.components;
 	}
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public Collection<Figure> getFigures() {
-		return (Collection) components;
+		return (Collection) this.components;
 	}
 	
 	public int getPathResolution() {
-		return pathResolution;
+		return this.pathResolution;
 	}
 
 	public void setPathResolution(int pathResolution) {
@@ -102,20 +102,20 @@ public class Factory extends Component implements Canvas, Observable {
 
 	@Override
 	public String toString() {
-		return super.toString() + " components=" + components + "]";
+		return super.toString() + " components=" + this.components + "]";
 	}
 	
 	public boolean isSimulationStarted() {
-		return simulationStarted;
+		return this.simulationStarted;
 	}
 
 	public void startSimulation() {
-		if (!isSimulationStarted()) {
+		if (!this.isSimulationStarted()) {
 			this.simulationStarted = true;
-			notifyObservers();
+			this.notifyObservers();
 
-			while (isSimulationStarted()) {
-				behave();
+			while (this.isSimulationStarted()) {
+				this.behave();
 				
 				try {
 					Thread.sleep(100);
@@ -128,10 +128,10 @@ public class Factory extends Component implements Canvas, Observable {
 	}
 
 	public void stopSimulation() {
-		if (isSimulationStarted()) {
+		if (this.isSimulationStarted()) {
 			this.simulationStarted = false;
 			
-			notifyObservers();
+			this.notifyObservers();
 		}
 	}
 
@@ -139,7 +139,7 @@ public class Factory extends Component implements Canvas, Observable {
 	public boolean behave() {
 		boolean behaved = true;
 		
-		for (final Component component : getComponents()) {
+		for (final Component component : this.getComponents()) {
 			behaved = component.behave() || behaved;
 		}
 		
@@ -148,11 +148,11 @@ public class Factory extends Component implements Canvas, Observable {
 	
 	@Override
 	public Style getStyle() {
-		return DEFAULT;
+		return this.DEFAULT;
 	}
 	
 	public boolean hasObstacleAt(final PositionedShape shape) {
-		for (final Component component : getComponents()) {
+		for (final Component component : this.getComponents()) {
 			if (component.overlays(shape) && !component.canBeOverlayed(shape)) {
 				return true;
 			}
@@ -163,7 +163,7 @@ public class Factory extends Component implements Canvas, Observable {
 	
 	public boolean hasMobileComponentAt(final PositionedShape shape,
 										final Component movingComponent) {
-		for (final Component component : getComponents()) {
+		for (final Component component : this.getComponents()) {
 			if (component != movingComponent && component.isMobile() && component.overlays(shape)) {
 				return true;
 			}
@@ -178,7 +178,7 @@ public class Factory extends Component implements Canvas, Observable {
 			return null;
 		}
 		
-		return getMobileComponentAt(new RectangularShape(position.getxCoordinate(), position.getyCoordinate(), 2, 2), ignoredComponent);
+		return this.getMobileComponentAt(new RectangularShape(position.getxCoordinate(), position.getyCoordinate(), 2, 2), ignoredComponent);
 	}
 	
 	public Component getMobileComponentAt(	final PositionedShape shape,
@@ -187,7 +187,7 @@ public class Factory extends Component implements Canvas, Observable {
 			return null;
 		}
 		
-		for (final Component component : getComponents()) {
+		for (final Component component : this.getComponents()) {
 			if (component != ignoredComponent && component.isMobile() && component.overlays(shape)) {
 				return component;
 			}

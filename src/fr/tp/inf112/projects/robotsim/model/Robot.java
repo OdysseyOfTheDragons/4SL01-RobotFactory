@@ -49,21 +49,21 @@ public class Robot extends Component {
 		
 		this.battery = battery;
 		
-		targetComponents = new ArrayList<>();
-		currTargetComponent = null;
-		currentPathPositionsIter = null;
-		speed = 5;
-		blocked = false;
-		blockedTargetPosition = null;
+		this.targetComponents = new ArrayList<>();
+		this.currTargetComponent = null;
+		this.currentPathPositionsIter = null;
+		this.speed = 5;
+		this.blocked = false;
+		this.blockedTargetPosition = null;
 	}
 
 	@Override
 	public String toString() {
-		return super.toString() + " battery=" + battery + "]";
+		return super.toString() + " battery=" + this.battery + "]";
 	}
 
 	protected int getSpeed() {
-		return speed;
+		return this.speed;
 	}
 
 	protected void setSpeed(final int speed) {
@@ -71,23 +71,23 @@ public class Robot extends Component {
 	}
 	
 	public Position getBlockedTargetPosition() {
-		return blockedTargetPosition;
+		return this.blockedTargetPosition;
 	}
 	
 	private List<Component> getTargetComponents() {
-		if (targetComponents == null) {
-			targetComponents = new ArrayList<>();
+		if (this.targetComponents == null) {
+			this.targetComponents = new ArrayList<>();
 		}
 		
-		return targetComponents;
+		return this.targetComponents;
 	}
 	
 	public boolean addTargetComponent(final Component targetComponent) {
-		return getTargetComponents().add(targetComponent);
+		return this.getTargetComponents().add(targetComponent);
 	}
 	
 	public boolean removeTargetComponent(final Component targetComponent) {
-		return getTargetComponents().remove(targetComponent);
+		return this.getTargetComponents().remove(targetComponent);
 	}
 	
 	@Override
@@ -97,60 +97,57 @@ public class Robot extends Component {
 
 	@Override
 	public boolean behave() {
-		if (getTargetComponents().isEmpty()) {
+		if (this.getTargetComponents().isEmpty()) {
 			return false;
 		}
 		
-		if (currTargetComponent == null || hasReachedCurrentTarget()) {
-			currTargetComponent = nextTargetComponentToVisit();
+		if (this.currTargetComponent == null || this.hasReachedCurrentTarget()) {
+			this.currTargetComponent = this.nextTargetComponentToVisit();
 			
-			computePathToCurrentTargetComponent();
+			this.computePathToCurrentTargetComponent();
 		}
 
-		return moveToNextPathPosition() != 0;
+		return this.moveToNextPathPosition() != 0;
 	}
 		
 	private Component nextTargetComponentToVisit() {
-		if (targetComponentsIterator == null || !targetComponentsIterator.hasNext()) {
-			targetComponentsIterator = getTargetComponents().iterator();
+		if (this.targetComponentsIterator == null || !this.targetComponentsIterator.hasNext()) {
+			this.targetComponentsIterator = this.getTargetComponents().iterator();
 		}
 		
-		return targetComponentsIterator.hasNext() ? targetComponentsIterator.next() : null;
+		return this.targetComponentsIterator.hasNext() ? this.targetComponentsIterator.next() : null;
 	}
 	
 	private int moveToNextPathPosition() {
-		final Motion motion = computeMotion();
+		final Motion motion = this.computeMotion();
 		
 		final int displacement = motion == null ? 0 : motion.moveToTarget();
 			
-		notifyObservers();
+		this.notifyObservers();
 		
 		return displacement;
 	}
 	
 	private void computePathToCurrentTargetComponent() {
-		final List<Position> currentPathPositions = pathFinder.findPath(this, currTargetComponent);
-		currentPathPositionsIter = currentPathPositions.iterator();
+		final List<Position> currentPathPositions = this.pathFinder.findPath(this, currTargetComponent);
+		this.currentPathPositionsIter = currentPathPositions.iterator();
 	}
 	
 	private Motion computeMotion() {
-		if (!currentPathPositionsIter.hasNext()) {
+		if (!this.currentPathPositionsIter.hasNext()) {
 
 			// There is no free path to the target
-			blocked = true;
+			this.blocked = true;
 			
 			return null;
 		}
 		
 		
-		final Position targetPosition = getTargetPosition();
-		final PositionedShape shape = new RectangularShape(targetPosition.getxCoordinate(),
-														   targetPosition.getyCoordinate(),
-				   										   2,
-				   										   2);
+		final Position targetPosition = this.getTargetPosition();
+		final PositionedShape shape = new RectangularShape(targetPosition.getxCoordinate(), targetPosition.getyCoordinate(), 2, 2);
 		
 		// If there is another robot, memorize the blocked target position for the next run
-		if (getFactory().hasMobileComponentAt(shape, this)) {
+		if (this.getFactory().hasMobileComponentAt(shape, this)) {
 			this.blockedTargetPosition = targetPosition;
 			
 			return null;
@@ -159,14 +156,14 @@ public class Robot extends Component {
 		// Reset the memorized position
 		this.blockedTargetPosition = null;
 			
-		return new Motion(getPosition(), targetPosition);
+		return new Motion(this.getPosition(), targetPosition);
 	}
 	
 	private Position getTargetPosition() {
 		// If a target position was memorized, it means that the robot was blocked during the last iteration 
 		// so it waited for another robot to pass. So try to move to this memorized position otherwise move to  
 		// the next position from the path
-		return this.blockedTargetPosition == null ? currentPathPositionsIter.next() : this.blockedTargetPosition;
+		return this.blockedTargetPosition == null ? this.currentPathPositionsIter.next() : this.blockedTargetPosition;
 	}
 	
 	public boolean isLivelyLocked() {
@@ -174,8 +171,7 @@ public class Robot extends Component {
 	        return false;
 	    }
 			
-	    final Component otherComponent = getFactory().getMobileComponentAt(blockedTargetPosition,     
-	                                                                   this);
+	    final Component otherComponent = getFactory().getMobileComponentAt(blockedTargetPosition, this);
 
 	    if (otherComponent instanceof Robot)  {
 		    return getPosition().equals(((Robot) otherComponent).getBlockedTargetPosition());
@@ -185,7 +181,7 @@ public class Robot extends Component {
 	}
 
 	private boolean hasReachedCurrentTarget() {
-		return getPositionedShape().overlays(currTargetComponent.getPositionedShape());
+		return super.getPositionedShape().overlays(currTargetComponent.getPositionedShape());
 	}
 	
 	@Override
@@ -195,6 +191,6 @@ public class Robot extends Component {
 	
 	@Override
 	public Style getStyle() {
-		return blocked ? BLOCKED_STYLE : STYLE;
+		return this.blocked ? BLOCKED_STYLE : STYLE;
 	}
 }
