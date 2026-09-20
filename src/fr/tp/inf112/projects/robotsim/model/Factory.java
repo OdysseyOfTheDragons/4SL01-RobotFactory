@@ -118,7 +118,7 @@ public class Factory extends Component implements Canvas, Observable {
 				this.behave();
 				
 				try {
-					Thread.sleep(1000);
+					Thread.sleep(100);
 				}
 				catch (final InterruptedException ex) {
 					System.err.println("Simulation was abruptly interrupted");

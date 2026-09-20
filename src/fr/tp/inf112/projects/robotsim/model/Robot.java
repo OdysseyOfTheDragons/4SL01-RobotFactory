@@ -164,36 +164,17 @@ public class Robot extends Component {
 		// Because we move along a grid, without diagonals, at least one is null.
 		// The other value gives us (when positive / negative) whether we are
 		// moving up, down, right or left.
-
-		Position freePosition = null;
+		int freeX = currentX;
+		int freeY = currentY;
 
 		// I use deltaX and deltaY instead of hardcoded values, because if the
 		// grid has the same length horizontally and vertically, then these
 		// values are the values the Robot should move along (better than
 		// hardcoded values).
 		if (deltaX == 0) {
-			if (deltaY > 0) {
-				// Down -> We must go left
-				freePosition = new Position(currentX - deltaY, currentY);
-			} else if (deltaY < 0) {
-				// Up -> We must go right
-				freePosition = new Position(currentX - deltaY, currentY);
-			} else {
-				// We are where we would like to be.
-				// So we don't move.
-			}
+			freeX = currentX - deltaY;
 		} else if (deltaY == 0) {
-			if (deltaX > 0) {
-				// Right -> We must go down
-				freePosition = new Position(currentX, currentY + deltaX);
-			} else if (deltaX < 0) {
-				// Left -> We must go up
-				freePosition = new Position(currentX, currentY + deltaX);
-			}
-		}
-
-		if (freePosition == null) {
-			return null;
+			freeY = currentY + deltaX;
 		}
 
 		// The position is free if there is no obstacle there.
@@ -202,18 +183,12 @@ public class Robot extends Component {
 		// If none can do so, this means either we must wait because we are
 		// surrounded by robots (that will move, hopefully), or there isn't
 		// enough space to avoid each other to begin with (narrow corridor).
-		final int x = freePosition.getxCoordinate() - 1;
-		final int y = freePosition.getyCoordinate() - 1;
-		final RectangularShape shape = new RectangularShape(x, y, 2, 2);
+		final RectangularShape shape = new RectangularShape(freeX - 1, freeY - 1, 2, 2);
 		if (this.getFactory().hasObstacleAt(shape)) {
 			return null;
 		}
 
-		System.out.println("Name: " + this.name);
-		System.out.println("Original position: " + currentPosition);
-		System.out.println("Next position: " + nextPosition);
-		System.out.println("New position: " + freePosition);
-		return freePosition;
+		return new Position(freeX, freeY);
 	}
 	
 	private void computePathToCurrentTargetComponent() {
@@ -280,7 +255,6 @@ public class Robot extends Component {
 	
 	@Override
 	public Style getStyle() {
-		final Style STYLE = this.name == "Robot 1" ? new ComponentStyle(RGBColor.GREEN, RGBColor.BLACK, 3.0f, null) : new ComponentStyle(RGBColor.BLUE, RGBColor.BLACK, 3.0f, null);
 		return this.livelocked ? LIVELOCK_STYLE : (this.blocked ? BLOCKED_STYLE : STYLE);
 	}
 }
