@@ -114,16 +114,7 @@ public class Factory extends Component implements Canvas, Observable {
 			this.simulationStarted = true;
 			this.notifyObservers();
 
-			while (this.isSimulationStarted()) {
-				this.behave();
-				
-				try {
-					Thread.sleep(100);
-				}
-				catch (final InterruptedException ex) {
-					System.err.println("Simulation was abruptly interrupted");
-				}
-			}
+			this.behave();
 		}
 	}
 
@@ -137,13 +128,12 @@ public class Factory extends Component implements Canvas, Observable {
 
 	@Override
 	public boolean behave() {
-		boolean behaved = true;
-		
 		for (final Component component : this.getComponents()) {
-			behaved = component.behave() || behaved;
+			final Thread threadComponent = new Thread(component);
+			threadComponent.start();
 		}
 		
-		return behaved;
+		return true;
 	}
 	
 	@Override

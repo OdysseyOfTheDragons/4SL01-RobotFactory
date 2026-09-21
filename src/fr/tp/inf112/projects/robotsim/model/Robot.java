@@ -107,14 +107,16 @@ public class Robot extends Component {
 		if (this.getTargetComponents().isEmpty()) {
 			return false;
 		}
-		
+			
 		if (this.currTargetComponent == null || this.hasReachedCurrentTarget()) {
 			this.currTargetComponent = this.nextTargetComponentToVisit();
 			
 			this.computePathToCurrentTargetComponent();
 		}
 
-		return this.moveToNextPathPosition() != 0;
+		synchronized (this.getFactory()) {
+			return this.moveToNextPathPosition() != 0;
+		}
 	}
 		
 	private Component nextTargetComponentToVisit() {
