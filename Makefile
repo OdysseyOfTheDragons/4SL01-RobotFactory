@@ -5,6 +5,8 @@ CANVAS_VIEWER := libs/canvas-viewer.jar
 LIBS := $(JGRAPHT) $(CANVAS_VIEWER)
 CLASSPATH := $(subst $(eval ) ,:,$(LIBS))
 
+VM_ARGS := -Djava.util.logging.config.file=config/logging.properties
+
 SRC_DIR := src/fr/tp/inf112/projects/robotsim
 MAIN := app/SimulatorApplication.java
 
@@ -12,4 +14,4 @@ JAVA := java
 
 .PHONY:
 run:
-	$(JAVA) -cp $(CLASSPATH) $(SRC_DIR)/$(MAIN)
+	$(JAVA) $(VM_ARGS) -cp $(CLASSPATH) $(SRC_DIR)/$(MAIN)
