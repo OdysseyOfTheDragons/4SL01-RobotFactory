@@ -20,11 +20,14 @@ import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
 import java.io.BufferedReader;
+import java.util.List;
 
 import fr.tp.inf112.projects.canvas.model.Canvas;
 import fr.tp.inf112.projects.canvas.model.CanvasChooser;
 import fr.tp.inf112.projects.canvas.model.impl.AbstractCanvasPersistenceManager;
 import fr.tp.inf112.projects.robotsim.server.Server;
+
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 public class RemoteFactoryPersistenceManager extends AbstractCanvasPersistenceManager {
 	private Socket socket;
@@ -108,5 +111,25 @@ public class RemoteFactoryPersistenceManager extends AbstractCanvasPersistenceMa
 		final File canvasFile = new File(canvasModel.getId());
 		
 		return canvasFile.delete();
+	}
+
+	/**
+	 * Queries a list of saved canvas on the server's computer.
+	 */
+	@SuppressWarnings("unchecked")
+	public String[] browse() throws IOException {
+		try {
+			objWriter.writeObject("#?");
+			objWriter.flush();
+
+			LOGGER.info("> Sent");
+
+			String[] files = (String[]) objReader.readObject();
+
+			LOGGER.info("< Received");
+			return files;
+		} catch (ClassNotFoundException | IOException ex) {
+			throw new IOException(ex);
+		}
 	}
 }

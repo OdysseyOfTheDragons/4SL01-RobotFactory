@@ -114,6 +114,10 @@ public class Robot extends Component {
 			this.computePathToCurrentTargetComponent();
 		}
 
+		if (this.currentPathPositionsIter == null) {
+			this.computePathToCurrentTargetComponent();
+		}
+
 		synchronized (this.getFactory()) {
 			return this.moveToNextPathPosition() != 0;
 		}

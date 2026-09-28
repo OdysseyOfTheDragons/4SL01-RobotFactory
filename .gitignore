@@ -1,3 +1,6 @@
+server_filesystem
+*.lck
+
 # Created by https://www.toptal.com/developers/gitignore/api/linux,visualstudiocode,vim,eclipse,java
 # Edit at https://www.toptal.com/developers/gitignore?templates=linux,visualstudiocode,vim,eclipse,java
 

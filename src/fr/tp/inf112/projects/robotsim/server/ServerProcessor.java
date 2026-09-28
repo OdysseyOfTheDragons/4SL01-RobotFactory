@@ -1,5 +1,6 @@
 package fr.tp.inf112.projects.robotsim.server;
 
+import java.util.stream.Stream;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -22,6 +23,11 @@ import fr.tp.inf112.projects.canvas.model.Canvas;
 import fr.tp.inf112.projects.canvas.model.CanvasChooser;
 import fr.tp.inf112.projects.robotsim.model.Factory;
 import fr.tp.inf112.projects.robotsim.model.FactoryPersistenceManager;
+
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.JFileChooser;
+import java.io.File;
+import java.util.List;
 
 public class ServerProcessor implements Runnable {
 	private static Logger LOGGER = Logger.getLogger(ServerProcessor.class.getName());
@@ -55,6 +61,14 @@ public class ServerProcessor implements Runnable {
 		return this.factoryPersistenceMgr.read(filename);
 	}
 
+	/**
+	 * Browses the saved canvas around the server.
+	 */
+	private String[] browse() throws IOException {
+		File[] match = new File("./server_filesystem").listFiles();
+		return Stream.of(match).map(File::getName).toArray(String[]::new);
+	}
+
 	@Override
 	public void run() {
 		try {
@@ -79,10 +93,18 @@ public class ServerProcessor implements Runnable {
 				if (receivedObj instanceof String) {
 					// The user wants to read a factory.
 					String filename = (String) receivedObj;
-					LOGGER.info("Client wants to read " + filename);
-					Canvas clientCanvas = this.read(filename);
-					objWriter.writeObject(clientCanvas);
-					objWriter.flush();
+
+					if (filename.equals("#?")) {
+						LOGGER.info("Client wants to browse");
+						String[] files = this.browse();
+						objWriter.writeObject(files);
+						objWriter.flush();
+					} else {
+						LOGGER.info("Client wants to read " + filename);
+						Canvas clientCanvas = this.read(filename);
+						objWriter.writeObject(clientCanvas);
+						objWriter.flush();
+					}
 				} else if (receivedObj instanceof Canvas) {
 					Canvas canvas = (Canvas) receivedObj;
 					LOGGER.info("Client wants to persist " + canvas.getId());

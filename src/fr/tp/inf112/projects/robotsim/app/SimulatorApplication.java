@@ -9,6 +9,7 @@ import javax.swing.SwingUtilities;
 import fr.tp.inf112.projects.canvas.model.impl.BasicPoint;
 import fr.tp.inf112.projects.canvas.view.CanvasViewer;
 import fr.tp.inf112.projects.canvas.view.FileCanvasChooser;
+import fr.tp.inf112.projects.robotsim.model.RemoteFileCanvasChooser;
 import fr.tp.inf112.projects.robotsim.model.Area;
 import fr.tp.inf112.projects.robotsim.model.Battery;
 import fr.tp.inf112.projects.robotsim.model.ChargingStation;
@@ -84,9 +85,11 @@ public class SimulatorApplication {
 			  
 			@Override
 	        public void run() {
-				final FileCanvasChooser canvasChooser = new FileCanvasChooser("factory", "Puck Factory");
-				final Component factoryViewer = new CanvasViewer(new SimulatorController(factory, new RemoteFactoryPersistenceManager(canvasChooser)));
+				final RemoteFileCanvasChooser canvasChooser = new RemoteFileCanvasChooser("factory", "Puck Factory");
+				final RemoteFactoryPersistenceManager remoteMgr = new RemoteFactoryPersistenceManager(canvasChooser);
+				final Component factoryViewer = new CanvasViewer(new SimulatorController(factory, remoteMgr));
 				canvasChooser.setViewer(factoryViewer);
+				canvasChooser.setRemotePersistenceManager(remoteMgr);
 				//new CanvasViewer(factory);
 			}
 		});
