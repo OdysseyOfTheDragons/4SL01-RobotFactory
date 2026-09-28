@@ -145,7 +145,6 @@ public class CanvasViewer extends JFrame implements Observer {
 				
 				case JOptionPane.OK_OPTION:
 					saveCanvas(false);
-					
 					break;
 				case JOptionPane.NO_OPTION:
 					break;
@@ -192,6 +191,13 @@ public class CanvasViewer extends JFrame implements Observer {
 		
 		setModified(false);
 	}
+
+	private Short saveCanvasWorker() throws IOException {
+		controller.getPersistenceManager().persist(controller.getCanvas());
+		setModified(false);
+
+		return 0;
+	}
 	
 	public void saveCanvas(final boolean runInBackground) {
 		if (checkController("saved")) {
@@ -217,26 +223,21 @@ public class CanvasViewer extends JFrame implements Observer {
 			}
 	
 			if (canvasModel.getId() != null) {
-				final ControllerWorker worker = new ControllerWorker(this, "saving canvas") {
-					
-					@Override
-			        public Short doInBackground() 
-					throws IOException {		
-						controller.getPersistenceManager().persist(controller.getCanvas());
-						
-						setModified(false);
-						
-						return 0;
-					}
-				};
-	
 				if (runInBackground) {
+					final ControllerWorker worker = new ControllerWorker(this, "saving canvas") {
+						@Override
+						public Short doInBackground() throws IOException {
+							return saveCanvasWorker();
+						}
+					};
 					worker.execute();
 				}
 				else {
-					worker.run();
-					
-					setModified(false);
+					try {
+						saveCanvasWorker();
+					} catch (IOException ex) {
+						LOGGER.severe("Could not save factory");
+					}
 				}
 			}
 		}
