@@ -117,6 +117,11 @@ public class ServerProcessor implements Runnable {
 			} while (true);
 		} catch (ClassNotFoundException | IOException ex) {
 			LOGGER.severe("Could not execute request.");
+		} finally {
+			try { this.socket.close(); }
+			catch (IOException ex) {
+				LOGGER.severe("Server could not close socket.");
+			}
 		}
 	}
 }
