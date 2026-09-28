@@ -9,9 +9,14 @@ VM_ARGS := -Djava.util.logging.config.file=config/logging.properties
 
 SRC_DIR := src/fr/tp/inf112/projects/robotsim
 MAIN := app/SimulatorApplication.java
+SERVER := server/Server.java
 
 JAVA := java
 
-.PHONY:
+.PHONY: run
 run:
 	$(JAVA) $(VM_ARGS) -cp $(CLASSPATH) $(SRC_DIR)/$(MAIN)
+
+.PHONY: server
+server:
+	$(JAVA) $(VM_ARGS) -cp $(CLASSPATH) $(SRC_DIR)/$(SERVER)
