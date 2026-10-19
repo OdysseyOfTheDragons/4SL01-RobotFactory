@@ -1,11 +1,9 @@
-.PHONY: server
-server:
-	cd service && make server
+ROBOTSIM := fr.tp.inf112.projects.robotsim
 
 .PHONY: persistence
 persistence:
-	cd robotsim && make server
+	cd $(ROBOTSIM) && make server
 
 .PHONY: client
 client:
-	cd robotsim && make run
+	cd $(ROBOTSIM) && make run
