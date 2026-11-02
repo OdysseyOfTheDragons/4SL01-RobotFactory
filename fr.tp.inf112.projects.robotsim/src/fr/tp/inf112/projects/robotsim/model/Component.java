@@ -7,10 +7,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import fr.tp.inf112.projects.canvas.model.Figure;
+import fr.tp.inf112.projects.canvas.model.Shape;
 import fr.tp.inf112.projects.canvas.model.Style;
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
 import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
-import fr.tp.inf112.projects.canvas.model.Shape;
 
 public abstract class Component implements Figure, Serializable, Runnable {
 	
@@ -22,12 +22,16 @@ public abstract class Component implements Figure, Serializable, Runnable {
 	@JsonBackReference("factoryComponents")
 	private final Factory factory;
 	
-	@JsonProperty("positionedShape")
+	@JsonProperty("shape")
 	private final PositionedShape positionedShape;
 	
 	@JsonProperty("name")
 	private final String name;
 
+	protected Component() {
+		this(null, null, null);
+	}
+	
 	protected Component(final Factory factory,
 						final PositionedShape shape,
 						final String name) {
@@ -39,11 +43,8 @@ public abstract class Component implements Figure, Serializable, Runnable {
 			factory.addComponent(this);
 		}
 	}
-	
-	protected Component() {
-		this(null, null, null);
-	}
-	
+
+	@JsonIgnore
 	public String getId() {
 		return id;
 	}
@@ -52,6 +53,7 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		this.id = id;
 	}
 
+	@JsonIgnore
 	public PositionedShape getPositionedShape() {
 		if (positionedShape == null) {
 			return new RectangularShape(0, 0, 0, 0);
@@ -60,14 +62,17 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		return positionedShape;
 	}
 	
+	@JsonIgnore
 	public Position getPosition() {
 		return getPositionedShape().getPosition();
 	}
 
+	@JsonIgnore
 	protected Factory getFactory() {
 		return factory;
 	}
 
+	@JsonIgnore
 	@Override
 	public int getxCoordinate() {
 		return getPosition().getxCoordinate();
@@ -83,6 +88,7 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		return false;
 	}
 
+	@JsonIgnore
 	@Override
 	public int getyCoordinate() {
 		return getPosition().getyCoordinate();
@@ -102,28 +108,34 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		getFactory().notifyObservers();
 	}
 
+	@JsonIgnore
 	public String getName() {
 		return name;
 	}
 	
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return getClass().getSimpleName() + " [name=" + name + " xCoordinate=" + getxCoordinate() + ", yCoordinate=" + getyCoordinate()
 				+ ", shape=" + getPositionedShape();
 	}
 
+	@JsonIgnore
 	public int getWidth() {
 		return getPositionedShape().getWidth();
 	}
 
+	@JsonIgnore
 	public int getHeight() {
 		return getPositionedShape().getHeight();
 	}
 	
+	@JsonIgnore
 	public boolean behave() {
 		return false;
 	}
 	
+	@JsonIgnore
 	public boolean isMobile() {
 		return false;
 	}
@@ -140,16 +152,19 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		return false;
 	}
 	
+	@JsonIgnore
 	@Override
 	public Style getStyle() {
 		return ComponentStyle.DEFAULT;
 	}
 	
+	@JsonIgnore
 	@Override
 	public Shape getShape() {
 		return getPositionedShape();
 	}
 	
+	@JsonIgnore
 	public boolean isSimulationStarted() {
 		return getFactory().isSimulationStarted();
 	}

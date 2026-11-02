@@ -1,13 +1,14 @@
 package fr.tp.inf112.projects.robotsim.model;
 
-import fr.tp.inf112.projects.canvas.view.FileCanvasChooser;
-import fr.tp.inf112.projects.robotsim.server.Server;
-import java.io.IOException;
-import java.util.logging.Logger;
-import javax.swing.JOptionPane;
-import javax.swing.JFrame;
 import java.awt.Component;
 import java.io.File;
+import java.io.IOException;
+import java.util.logging.Logger;
+
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
+import fr.tp.inf112.projects.canvas.view.FileCanvasChooser;
 
 public class RemoteFileCanvasChooser extends FileCanvasChooser {
 	private static final Logger LOGGER = Logger.getLogger(RemoteFileCanvasChooser.class.getName());

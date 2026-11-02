@@ -1,6 +1,7 @@
 package fr.tp.inf112.projects.robotsim.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import fr.tp.inf112.projects.canvas.model.Style;
@@ -75,10 +76,15 @@ public class Door extends Component {
 	@JsonProperty("open")
 	private boolean open;
 	
-	@JsonBackReference
+	@JsonBackReference("roomDoors")
 	private final Room room;
 	
 	private static final Style OPEN_STYLE = new ComponentStyle(RGBColor.WHITE, null, 0, null);
+	
+	public Door() {
+		super(null, null, null);
+		this.room = null;
+	}
 	
 	public Door(final Room room,
 				final Room.WALL wall,
@@ -95,20 +101,18 @@ public class Door extends Component {
 		this.open = open;
 	}
 	
-	public Door() {
-		super(null, null, null);
-		this.room = null;
-	}
-	
+	@JsonIgnore
 	@Override
 	public Style getStyle() {
 		return isOpen() ? OPEN_STYLE : ComponentStyle.DEFAULT_BLACK;
 	}
 
+	@JsonIgnore
 	private boolean isOpen() {
 		return open;
 	}
 
+	@JsonIgnore
 	public boolean open() {
 		if (isOpen()) {
 			return false;
@@ -121,6 +125,7 @@ public class Door extends Component {
 		return true;
 	}
 
+	@JsonIgnore
 	public boolean close() {
 		if (isOpen()) {
 			open = false;
@@ -133,6 +138,7 @@ public class Door extends Component {
 		return false;
 	}
 
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + "]";

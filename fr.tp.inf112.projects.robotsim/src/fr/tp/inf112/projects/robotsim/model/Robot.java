@@ -31,13 +31,13 @@ public class Robot extends Component {
 	@JsonProperty("speed")
 	private int speed;
 	
-	@JsonProperty("targetComponents")
+	@JsonProperty("targets")
 	private List<Component> targetComponents;
 	
 	@JsonIgnore
 	private transient Iterator<Component> targetComponentsIterator;
 	
-	@JsonProperty("currTargetComponent")
+	@JsonProperty("current")
 	private Component currTargetComponent;
 	
 	@JsonIgnore
@@ -49,12 +49,17 @@ public class Robot extends Component {
 	@JsonIgnore
 	private transient boolean livelocked;
 	
-	@JsonProperty("blockedTargetPosition")
+	@JsonProperty("blockedPos")
 	private Position blockedTargetPosition;
 	
 	//@JsonProperty("pathFinder")
 	@JsonIgnore
 	private FactoryPathFinder pathFinder;
+
+	public Robot() {
+		super(null, null, null);
+		this.battery = null;
+	}
 
 	public Robot(final Factory factory,
 				 final FactoryPathFinder pathFinder,
@@ -76,16 +81,13 @@ public class Robot extends Component {
 		this.blockedTargetPosition = null;
 	}
 	
-	public Robot() {
-		super(null, null, null);
-		this.battery = null;
-	}
-
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + " battery=" + this.battery + "]";
 	}
 
+	@JsonIgnore
 	protected int getSpeed() {
 		return this.speed;
 	}
@@ -94,10 +96,12 @@ public class Robot extends Component {
 		this.speed = speed;
 	}
 	
+	@JsonIgnore
 	public Position getBlockedTargetPosition() {
 		return this.blockedTargetPosition;
 	}
 	
+	@JsonIgnore
 	private List<Component> getTargetComponents() {
 		if (this.targetComponents == null) {
 			this.targetComponents = new ArrayList<>();
@@ -114,11 +118,13 @@ public class Robot extends Component {
 		return this.getTargetComponents().remove(targetComponent);
 	}
 	
+	@JsonIgnore
 	@Override
 	public boolean isMobile() {
 		return true;
 	}
 
+	@JsonIgnore
 	@Override
 	public boolean behave() {
 		if (this.getTargetComponents().isEmpty()) {
@@ -140,6 +146,7 @@ public class Robot extends Component {
 		}
 	}
 		
+	@JsonIgnore
 	private Component nextTargetComponentToVisit() {
 		if (this.targetComponentsIterator == null || !this.targetComponentsIterator.hasNext()) {
 			this.targetComponentsIterator = this.getTargetComponents().iterator();
@@ -148,6 +155,7 @@ public class Robot extends Component {
 		return this.targetComponentsIterator.hasNext() ? this.targetComponentsIterator.next() : null;
 	}
 	
+	@JsonIgnore
 	private int moveToNextPathPosition() {
 		final Motion motion = this.computeMotion();
 		
@@ -172,6 +180,7 @@ public class Robot extends Component {
 		return displacement;
 	}
 
+	@JsonIgnore
 	private Position findFreeNeighbouringPosition() {
 		// We try to avoid the other robot by the right.
 		final Position currentPosition = super.getPosition();
@@ -219,6 +228,7 @@ public class Robot extends Component {
 		this.currentPathPositionsIter = currentPathPositions.iterator();
 	}
 	
+	@JsonIgnore
 	private Motion computeMotion() {
 		if (!this.currentPathPositionsIter.hasNext()) {
 
@@ -246,6 +256,7 @@ public class Robot extends Component {
 		return new Motion(super.getPosition(), targetPosition);
 	}
 	
+	@JsonIgnore
 	private Position getTargetPosition() {
 		// If a target position was memorized, it means that the robot was blocked during the last iteration 
 		// so it waited for another robot to pass. So try to move to this memorized position otherwise move to  
@@ -253,6 +264,7 @@ public class Robot extends Component {
 		return this.blockedTargetPosition == null ? this.currentPathPositionsIter.next() : this.blockedTargetPosition;
 	}
 	
+	@JsonIgnore
 	public boolean isLivelyLocked() {
 	    if (this.blockedTargetPosition == null) {
 	        return false;
@@ -267,6 +279,7 @@ public class Robot extends Component {
 	    return false;
 	}
 
+	@JsonIgnore
 	private boolean hasReachedCurrentTarget() {
 		return super.getPositionedShape().overlays(currTargetComponent.getPositionedShape());
 	}
@@ -276,6 +289,7 @@ public class Robot extends Component {
 		return true;
 	}
 	
+	@JsonIgnore
 	@Override
 	public Style getStyle() {
 		return this.livelocked ? LIVELOCK_STYLE : (this.blocked ? BLOCKED_STYLE : STYLE);

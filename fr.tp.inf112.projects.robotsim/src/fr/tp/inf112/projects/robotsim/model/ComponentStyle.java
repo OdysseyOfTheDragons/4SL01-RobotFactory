@@ -26,7 +26,7 @@ public class ComponentStyle implements Style, Stroke, Serializable {
 
     public final static float[] DEFAULT_DASH_PATTERN = {4.0f};
 
-    @JsonProperty("backgroundColor")
+    @JsonProperty("color")
     private Color backgroundColor;
     
     @JsonProperty("lineColor")
@@ -35,7 +35,7 @@ public class ComponentStyle implements Style, Stroke, Serializable {
     @JsonProperty("lineThickness")
     private float lineThickness;
     
-    @JsonProperty("dashPattern")
+    @JsonProperty("pattern")
     final float[] dashPattern;
 	
 	public ComponentStyle() {
@@ -60,11 +60,13 @@ public class ComponentStyle implements Style, Stroke, Serializable {
 		this.dashPattern = dashPattern == null ? null : dashPattern.clone();
 	}
 
+	@JsonIgnore
 	@Override
 	public Color getBackgroundColor() {
 		return backgroundColor;
 	}
 
+	@JsonIgnore
 	@Override
 	public Color getColor() {
 		return lineColor;
@@ -76,13 +78,13 @@ public class ComponentStyle implements Style, Stroke, Serializable {
 		return this;
 	}
 
-
+	@JsonIgnore
 	@Override
 	public float getThickness() {
 		return lineThickness;
 	}
 
-
+	@JsonIgnore
 	@Override
 	public float[] getDashPattern() {
 		return dashPattern;

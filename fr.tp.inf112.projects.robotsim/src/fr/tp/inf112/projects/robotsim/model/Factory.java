@@ -28,12 +28,16 @@ public class Factory extends Component implements Canvas, Observable {
     @JsonIgnore
 	private transient List<Observer> observers;
 
-    @JsonProperty("simulationStarted")
+    @JsonProperty("started")
 	private transient boolean simulationStarted;
 	
-    @JsonProperty("pathResolution")
+    @JsonProperty("resolution")
 	private int pathResolution;
 
+    public Factory() {
+    	this(0, 0, null, 0);
+    }
+    
 	public Factory(final int width,
 				   final int height,
 				   final String name,
@@ -44,10 +48,6 @@ public class Factory extends Component implements Canvas, Observable {
 		this.components = new ArrayList<>();
 		this.observers = null;
 		this.simulationStarted = false;
-	}
-	
-	public Factory() {
-		this(0, 0, null, 0);
 	}
 	
 	protected List<Observer> getObservers() {
@@ -94,16 +94,19 @@ public class Factory extends Component implements Canvas, Observable {
 		return false;
 	}
 
+	@JsonIgnore
 	protected List<Component> getComponents() {
 		return this.components;
 	}
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@JsonIgnore
 	@Override
 	public Collection<Figure> getFigures() {
 		return (Collection) this.components;
 	}
 	
+	@JsonIgnore
 	public int getPathResolution() {
 		return this.pathResolution;
 	}
@@ -112,11 +115,13 @@ public class Factory extends Component implements Canvas, Observable {
 		this.pathResolution = pathResolution;
 	}
 
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + " components=" + this.components + "]";
 	}
 	
+	@JsonIgnore
 	public boolean isSimulationStarted() {
 		return this.simulationStarted;
 	}
@@ -138,6 +143,7 @@ public class Factory extends Component implements Canvas, Observable {
 		}
 	}
 
+	@JsonIgnore
 	@Override
 	public boolean behave() {
 		for (final Component component : this.getComponents()) {
@@ -148,6 +154,7 @@ public class Factory extends Component implements Canvas, Observable {
 		return true;
 	}
 	
+	@JsonIgnore
 	@Override
 	public Style getStyle() {
 		return Factory.DEFAULT;

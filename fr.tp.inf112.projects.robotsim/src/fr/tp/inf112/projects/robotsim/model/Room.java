@@ -3,6 +3,7 @@ package fr.tp.inf112.projects.robotsim.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -17,25 +18,29 @@ public class Room extends Component {
 	
 	private static final int WALL_THICKNESS = 5;
 	
-	@JsonProperty("leftWall")
+	@JsonProperty("left")
 	private final PositionedShape leftWall;
 	
-	@JsonProperty("rightWall")
+	@JsonProperty("right")
 	private final PositionedShape rightWall;
 	
-	@JsonProperty("topWall")
+	@JsonProperty("top")
 	private final PositionedShape topWall;
 	
-	@JsonProperty("bottomWall")
+	@JsonProperty("bottom")
 	private final PositionedShape bottomWall;
 	
 	@JsonProperty("areas")
 	private final List<Area> areas;
 
 	@JsonProperty("doors")
-	@JsonManagedReference
+	@JsonManagedReference("roomDoors")
 	private final List<Door> doors;
 
+	public Room() {
+		this(null, null, null);
+	}
+	
 	public Room(final Factory factory,
 				final RectangularShape shape,
 				final String name) {
@@ -50,10 +55,6 @@ public class Room extends Component {
 		doors = new ArrayList<>();
 	}
 	
-	public Room() {
-		this(null, null, null);
-	}
-	
 	protected boolean addArea(final Area area) {
 		return areas.add(area);
 	}
@@ -62,10 +63,12 @@ public class Room extends Component {
 		return doors.add(door);
 	}
 	
+	@JsonIgnore
 	public List<Area> getAreas() {
 		return areas;
 	}
 
+	@JsonIgnore
 	public List<Door> getDoors() {
 		return doors;
 	}
@@ -102,6 +105,7 @@ public class Room extends Component {
 		return null;
 	}
 
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + " areas=" + areas + "]";

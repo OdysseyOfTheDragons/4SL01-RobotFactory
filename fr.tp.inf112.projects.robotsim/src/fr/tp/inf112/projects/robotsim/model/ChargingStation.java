@@ -1,5 +1,6 @@
 package fr.tp.inf112.projects.robotsim.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
@@ -11,6 +12,10 @@ public class ChargingStation extends Component {
 	
 	@JsonProperty("charging")
 	private boolean charging;
+
+	public ChargingStation() {
+		super(null, null, null);
+	}
 
 	public ChargingStation(final Room room,
 						   final RectangularShape shape,
@@ -26,15 +31,13 @@ public class ChargingStation extends Component {
 		charging = false;
 	}
 	
-	public ChargingStation() {
-		super(null, null, null);
-	}
-
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + "]";
 	}
 
+	@JsonIgnore
 	protected boolean isCharging() {
 		return charging;
 	}

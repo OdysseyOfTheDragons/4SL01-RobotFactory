@@ -1,5 +1,6 @@
 package fr.tp.inf112.projects.robotsim.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import fr.tp.inf112.projects.canvas.model.Style;
@@ -15,6 +16,10 @@ public class Area extends Component {
 	@JsonProperty("machine")
 	private Machine machine;
 	
+	public Area() {
+		super(null, null, null);
+	}
+	
 	public Area(final Room room,
 				final RectangularShape shape,
 				final String name) {
@@ -23,10 +28,6 @@ public class Area extends Component {
 		room.addArea(this);
 		
 		machine = null;
-	}
-	
-	public Area() {
-		super(null, null, null);
 	}
 	
 	protected void setMachine( final Machine machine ) {
@@ -38,11 +39,13 @@ public class Area extends Component {
 		return true;
 	}
 
+	@JsonIgnore
 	@Override
 	public String toString() {
 		return super.toString() + " machine=" + machine + "]";
 	}
 	
+	@JsonIgnore
 	@Override
 	public Style getStyle() {
 		return STYLE;

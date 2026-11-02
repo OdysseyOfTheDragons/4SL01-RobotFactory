@@ -14,7 +14,6 @@ import fr.tp.inf112.projects.robotsim.model.Conveyor;
 import fr.tp.inf112.projects.robotsim.model.Door;
 import fr.tp.inf112.projects.robotsim.model.Factory;
 import fr.tp.inf112.projects.robotsim.model.Machine;
-import fr.tp.inf112.projects.robotsim.model.Position;
 import fr.tp.inf112.projects.robotsim.model.Robot;
 import fr.tp.inf112.projects.robotsim.model.Room;
 import fr.tp.inf112.projects.robotsim.model.path.CustomDijkstraFactoryPathFinder;
@@ -101,15 +100,15 @@ public class TestRobotSimSerializationJSON {
 	
 	@Test
 	public void testSerialization() throws JacksonException {
-		//LOGGER.info("Initial");
-		//LOGGER.info(factory.toString());
+		LOGGER.info("Initial");
+		LOGGER.info(factory.toString());
 		
 		final String factoryAsString = objectMapper.writeValueAsString(factory);
-		//LOGGER.info("JSON");
-		LOGGER.info(factoryAsString);
+		LOGGER.info("JSON");
+		// LOGGER.info(factoryAsString);
 		
-		//final Factory roundTrip = objectMapper.readValue(factoryAsString, Factory.class);
-		//LOGGER.info("Round Trip");
-		//LOGGER.info(roundTrip.toString());
+		final Factory roundTrip = objectMapper.readValue(factoryAsString, Factory.class);
+		LOGGER.info("Round Trip");
+		LOGGER.info(roundTrip.toString());
 	}
 }

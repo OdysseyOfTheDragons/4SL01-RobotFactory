@@ -2,6 +2,7 @@ package fr.tp.inf112.projects.robotsim.model;
 
 import java.io.Serializable;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Position implements Serializable {
@@ -13,6 +14,10 @@ public class Position implements Serializable {
 	@JsonProperty("y")
 	private int yCoordinate;
 
+	public Position() {
+		this(0, 0);
+	}
+
 	public Position(final int xCoordinate, 
 					final int yCoordinate) {
 		super();
@@ -21,14 +26,12 @@ public class Position implements Serializable {
 		this.yCoordinate = yCoordinate;
 	}
 	
-	public Position() {
-		this(0, 0);
-	}
-
+	@JsonIgnore
 	public int getxCoordinate() {
 		return xCoordinate;
 	}
 
+	@JsonIgnore
 	public int getyCoordinate() {
 		return yCoordinate;
 	}
@@ -64,6 +67,7 @@ public class Position implements Serializable {
 		return getxCoordinate() == position.getxCoordinate() && getyCoordinate() == position.getyCoordinate();
 	}
 	
+	@JsonIgnore
 	@Override
 	public String toString() {
 		final StringBuilder strBuild = new StringBuilder("Position = (");
