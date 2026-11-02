@@ -2,12 +2,15 @@ package fr.tp.inf112.projects.robotsim.model;
 
 import java.io.Serializable;
 
-public class Position implements Serializable {
+import com.fasterxml.jackson.annotation.JsonProperty;
 
+public class Position implements Serializable {
 	private static final long serialVersionUID = 7274819087013715987L;
 
+	@JsonProperty("x")
 	private int xCoordinate;
 
+	@JsonProperty("y")
 	private int yCoordinate;
 
 	public Position(final int xCoordinate, 
@@ -16,6 +19,10 @@ public class Position implements Serializable {
 
 		this.xCoordinate = xCoordinate;
 		this.yCoordinate = yCoordinate;
+	}
+	
+	public Position() {
+		this(0, 0);
 	}
 
 	public int getxCoordinate() {

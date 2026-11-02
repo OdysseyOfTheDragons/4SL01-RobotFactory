@@ -1,5 +1,7 @@
 package fr.tp.inf112.projects.robotsim.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
 import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
 
@@ -7,6 +9,7 @@ public class ChargingStation extends Component {
 	
 	private static final long serialVersionUID = -154228412357092561L;
 	
+	@JsonProperty("charging")
 	private boolean charging;
 
 	public ChargingStation(final Room room,
@@ -21,6 +24,10 @@ public class ChargingStation extends Component {
 		super(factory, shape, name);
 		
 		charging = false;
+	}
+	
+	public ChargingStation() {
+		super(null, null, null);
 	}
 
 	@Override

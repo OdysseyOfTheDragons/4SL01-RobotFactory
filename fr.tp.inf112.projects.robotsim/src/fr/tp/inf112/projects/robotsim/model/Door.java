@@ -1,5 +1,8 @@
 package fr.tp.inf112.projects.robotsim.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.model.Style;
 import fr.tp.inf112.projects.canvas.model.impl.RGBColor;
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
@@ -69,8 +72,10 @@ public class Door extends Component {
 		return new RectangularShape(xCoordinate, yCoordinate, THICKNESS, doorWidth);
 	}
 	
+	@JsonProperty("open")
 	private boolean open;
 	
+	@JsonBackReference
 	private final Room room;
 	
 	private static final Style OPEN_STYLE = new ComponentStyle(RGBColor.WHITE, null, 0, null);
@@ -88,6 +93,11 @@ public class Door extends Component {
 		this.room = room;
 		this.room.addDoor(this);
 		this.open = open;
+	}
+	
+	public Door() {
+		super(null, null, null);
+		this.room = null;
 	}
 	
 	@Override

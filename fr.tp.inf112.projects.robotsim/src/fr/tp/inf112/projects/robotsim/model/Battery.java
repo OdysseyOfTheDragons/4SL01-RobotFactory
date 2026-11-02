@@ -2,17 +2,25 @@ package fr.tp.inf112.projects.robotsim.model;
 
 import java.io.Serializable;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Battery implements Serializable {
 	
 	private static final long serialVersionUID = 5744149485828674046L;
 
+	@JsonProperty("capacity")
 	private final float capacity;
 	
+	@JsonProperty("level")
 	private float level;
 
 	public Battery(final float capacity) {
 		this.capacity = capacity;
-		level = capacity;
+		this.level = capacity;
+	}
+	
+	public Battery() {
+		this(0);
 	}
 	
 	public float consume(float energy) {

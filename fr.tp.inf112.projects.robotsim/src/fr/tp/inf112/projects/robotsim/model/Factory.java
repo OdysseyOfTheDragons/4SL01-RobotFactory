@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.controller.Observable;
 import fr.tp.inf112.projects.canvas.controller.Observer;
 import fr.tp.inf112.projects.canvas.model.Canvas;
@@ -18,12 +22,16 @@ public class Factory extends Component implements Canvas, Observable {
 	
 	private static final ComponentStyle DEFAULT = new ComponentStyle(5.0f);
 
+	@JsonManagedReference("factoryComponents")
     private final List<Component> components;
 
+    @JsonIgnore
 	private transient List<Observer> observers;
 
+    @JsonProperty("simulationStarted")
 	private transient boolean simulationStarted;
 	
+    @JsonProperty("pathResolution")
 	private int pathResolution;
 
 	public Factory(final int width,
@@ -36,6 +44,10 @@ public class Factory extends Component implements Canvas, Observable {
 		this.components = new ArrayList<>();
 		this.observers = null;
 		this.simulationStarted = false;
+	}
+	
+	public Factory() {
+		this(0, 0, null, 0);
 	}
 	
 	protected List<Observer> getObservers() {

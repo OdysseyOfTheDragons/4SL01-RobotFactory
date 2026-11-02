@@ -7,8 +7,6 @@ import java.util.logging.Logger;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,13 +23,14 @@ public class Controller {
 	private final RemoteFileCanvasChooser canvasChooser = new RemoteFileCanvasChooser("factory", "Puck Factory");
 	private final RemoteFactoryPersistenceManager remoteManager = new RemoteFactoryPersistenceManager(canvasChooser);
 	
-	@PostMapping("/start")
-	public boolean start(@RequestBody String id) {
+	@GetMapping("/start/{id}")
+	public boolean start(@PathVariable String id) {
 		LOGGER.info("/start/" + id);
 		
 		// If the factory is already running, we don't restart it
 		for (Factory factory : this.running) {
-			if (factory.getId() == id) {
+			if (factory.getId().equals(id)) {
+				LOGGER.info("Factory is already running.");
 				return true;
 			}
 		}
@@ -40,6 +39,7 @@ public class Controller {
 			Factory factory = (Factory) remoteManager.read(id);
 			factory.startSimulation();
 			this.running.add(factory);
+			LOGGER.info("Starting factory " + factory.getId());
 		} catch (IOException _ex) {
 			LOGGER.severe("/start/" + id + " failed");
 			return false;
@@ -48,12 +48,13 @@ public class Controller {
 		return true;
 	}
 	
-	@PostMapping("/stop")
-	public boolean stop(@RequestBody String id) {
+	@GetMapping("/stop")
+	public boolean stop(@PathVariable String id) {
 		LOGGER.info("/stop/" + id);
+		
 		Factory found = null;
 		for (Factory factory : this.running) {
-			if (factory.getId() == id) {
+			if (factory.getId().equals(id)) {
 				found = factory;
 				
 				// We need to remove the factory and stop it
@@ -79,11 +80,13 @@ public class Controller {
 		return true;
 	}
 	
-	@GetMapping("/retrieve/{id}")
+	@GetMapping("/get/{id}")
 	public Factory get(@PathVariable String id) {
 		LOGGER.info("/retrieve/" + id);
+		
 		for (Factory factory : this.running) {
-			if (factory.getId() == id) {
+			LOGGER.info("retrieve => " + factory.getId() + " | " + factory.getId().equals(id));
+			if (factory.getId().equals(id)) {
 				return factory;
 			}
 		}

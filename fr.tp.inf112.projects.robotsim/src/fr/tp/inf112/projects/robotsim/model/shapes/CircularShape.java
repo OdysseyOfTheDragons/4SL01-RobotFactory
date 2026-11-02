@@ -1,11 +1,14 @@
 package fr.tp.inf112.projects.robotsim.model.shapes;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.model.OvalShape;
 
 public class CircularShape extends PositionedShape implements OvalShape {
 	
 	private static final long serialVersionUID = -1912941556210518344L;
 
+	@JsonProperty("radius")
 	private final int radius;
 	
 	public CircularShape( 	final int xCoordinate,
@@ -14,6 +17,10 @@ public class CircularShape extends PositionedShape implements OvalShape {
 		super( xCoordinate, yCoordinate );
 		
 		this.radius = radius;
+	}
+	
+	public CircularShape() {
+		this(0, 0, 0);
 	}
 
 	@Override

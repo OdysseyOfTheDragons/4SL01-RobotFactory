@@ -2,21 +2,30 @@ package fr.tp.inf112.projects.robotsim.model;
 
 import java.io.Serializable;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.model.Figure;
 import fr.tp.inf112.projects.canvas.model.Style;
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
+import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
 import fr.tp.inf112.projects.canvas.model.Shape;
 
 public abstract class Component implements Figure, Serializable, Runnable {
 	
 	private static final long serialVersionUID = -5960950869184030220L;
 
+	@JsonProperty("id")
 	private String id;
 
+	@JsonBackReference("factoryComponents")
 	private final Factory factory;
 	
+	@JsonProperty("positionedShape")
 	private final PositionedShape positionedShape;
 	
+	@JsonProperty("name")
 	private final String name;
 
 	protected Component(final Factory factory,
@@ -31,6 +40,10 @@ public abstract class Component implements Figure, Serializable, Runnable {
 		}
 	}
 	
+	protected Component() {
+		this(null, null, null);
+	}
+	
 	public String getId() {
 		return id;
 	}
@@ -40,6 +53,10 @@ public abstract class Component implements Figure, Serializable, Runnable {
 	}
 
 	public PositionedShape getPositionedShape() {
+		if (positionedShape == null) {
+			return new RectangularShape(0, 0, 0, 0);
+		}
+		
 		return positionedShape;
 	}
 	
@@ -53,7 +70,7 @@ public abstract class Component implements Figure, Serializable, Runnable {
 
 	@Override
 	public int getxCoordinate() {
-		return getPositionedShape().getxCoordinate();
+		return getPosition().getxCoordinate();
 	}
 
 	protected boolean setxCoordinate(int xCoordinate) {
@@ -68,7 +85,7 @@ public abstract class Component implements Figure, Serializable, Runnable {
 
 	@Override
 	public int getyCoordinate() {
-		return getPositionedShape().getyCoordinate();
+		return getPosition().getyCoordinate();
 	}
 
 	protected boolean setyCoordinate(final int yCoordinate) {

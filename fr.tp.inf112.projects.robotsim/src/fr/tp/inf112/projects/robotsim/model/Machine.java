@@ -4,7 +4,6 @@ import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
 import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
 
 public class Machine extends Component {
-
 	private static final long serialVersionUID = -1568908860712776436L;
 
 	public Machine(final Area area,
@@ -13,6 +12,10 @@ public class Machine extends Component {
 		super(area.getFactory(), shape, name);
 		
 		area.setMachine(this);
+	}
+	
+	public Machine() {
+		super(null, null, null);
 	}
 
 	@Override

@@ -3,6 +3,9 @@ package fr.tp.inf112.projects.robotsim.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
 import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
 
@@ -14,16 +17,23 @@ public class Room extends Component {
 	
 	private static final int WALL_THICKNESS = 5;
 	
+	@JsonProperty("leftWall")
 	private final PositionedShape leftWall;
 	
+	@JsonProperty("rightWall")
 	private final PositionedShape rightWall;
 	
+	@JsonProperty("topWall")
 	private final PositionedShape topWall;
 	
+	@JsonProperty("bottomWall")
 	private final PositionedShape bottomWall;
 	
+	@JsonProperty("areas")
 	private final List<Area> areas;
 
+	@JsonProperty("doors")
+	@JsonManagedReference
 	private final List<Door> doors;
 
 	public Room(final Factory factory,
@@ -38,6 +48,10 @@ public class Room extends Component {
 		
 		areas = new ArrayList<>();
 		doors = new ArrayList<>();
+	}
+	
+	public Room() {
+		this(null, null, null);
 	}
 	
 	protected boolean addArea(final Area area) {

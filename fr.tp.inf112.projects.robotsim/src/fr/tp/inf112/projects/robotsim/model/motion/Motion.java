@@ -3,7 +3,6 @@ package fr.tp.inf112.projects.robotsim.model.motion;
 import fr.tp.inf112.projects.robotsim.model.Position;
 
 public class Motion {
-	
 	private final Position currentPosition;
 
 	private final Position targetPosition;

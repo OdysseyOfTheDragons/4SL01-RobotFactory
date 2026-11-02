@@ -12,7 +12,7 @@ import fr.tp.inf112.projects.robotsim.model.FactoryPersistenceManager;
 
 public class Server {
 	public static int PORT = 1234;
-	public static String filesystem = "server_filesystem/";
+	public static String filesystem = "./server_filesystem/";
 	private static Logger LOGGER = Logger.getLogger(Server.class.getName());
 
 	public static void main(String[] args) {

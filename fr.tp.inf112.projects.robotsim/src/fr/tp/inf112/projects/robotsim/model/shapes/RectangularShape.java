@@ -1,13 +1,17 @@
 package fr.tp.inf112.projects.robotsim.model.shapes;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.model.RectangleShape;
 
 public class RectangularShape extends PositionedShape implements RectangleShape {
 	
 	private static final long serialVersionUID = -6113167952556242089L;
 
+	@JsonProperty("width")
 	private final int width;
 
+	@JsonProperty("height")
 	private final int heigth;
 
 	public RectangularShape(final int xCoordinate,
@@ -18,6 +22,10 @@ public class RectangularShape extends PositionedShape implements RectangleShape 
 	
 		this.width = width;
 		this.heigth = heigth;
+	}
+	
+	public RectangularShape() {
+		this(0, 0, 0, 0);
 	}
 
 	@Override

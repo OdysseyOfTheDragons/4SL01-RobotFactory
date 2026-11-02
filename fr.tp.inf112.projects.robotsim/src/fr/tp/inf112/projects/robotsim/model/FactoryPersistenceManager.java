@@ -14,6 +14,7 @@ import java.io.OutputStream;
 import fr.tp.inf112.projects.canvas.model.Canvas;
 import fr.tp.inf112.projects.canvas.model.CanvasChooser;
 import fr.tp.inf112.projects.canvas.model.impl.AbstractCanvasPersistenceManager;
+import fr.tp.inf112.projects.robotsim.server.Server;
 
 public class FactoryPersistenceManager extends AbstractCanvasPersistenceManager {
 	
@@ -27,8 +28,10 @@ public class FactoryPersistenceManager extends AbstractCanvasPersistenceManager 
 	@Override
 	public Canvas read(final String canvasId)
 	throws IOException {
+		final String filename = Server.filesystem + canvasId;
+		
 		try (
-			final InputStream fileInputStream = new FileInputStream(canvasId);
+			final InputStream fileInputStream = new FileInputStream(filename);
 			final InputStream bufInputStream = new BufferedInputStream(fileInputStream);
 			final ObjectInputStream objectInputStrteam = new ObjectInputStream(bufInputStream);
 		) {
@@ -46,8 +49,10 @@ public class FactoryPersistenceManager extends AbstractCanvasPersistenceManager 
 	@Override
 	public void persist(Canvas canvasModel)
 	throws IOException {
+		final String filename = Server.filesystem + canvasModel.getId();
+		
 		try (
-			final OutputStream fileOutStream = new FileOutputStream(canvasModel.getId());
+			final OutputStream fileOutStream = new FileOutputStream(filename);
 			final OutputStream bufOutStream = new BufferedOutputStream(fileOutStream);
 			final ObjectOutputStream objOutStream = new ObjectOutputStream(bufOutStream);
 		) {	
@@ -61,7 +66,8 @@ public class FactoryPersistenceManager extends AbstractCanvasPersistenceManager 
 	@Override
 	public boolean delete(final Canvas canvasModel)
 	throws IOException {
-		final File canvasFile = new File(canvasModel.getId());
+		final String filename = Server.filesystem + canvasModel.getId();
+		final File canvasFile = new File(filename);
 		
 		return canvasFile.delete();
 	}

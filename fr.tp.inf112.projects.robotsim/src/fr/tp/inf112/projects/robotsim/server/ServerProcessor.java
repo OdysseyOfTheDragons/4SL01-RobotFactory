@@ -49,7 +49,7 @@ public class ServerProcessor implements Runnable {
 	 * Browses the saved canvas around the server.
 	 */
 	private String[] browse() throws IOException {
-		File[] match = new File("./server_filesystem").listFiles();
+		File[] match = new File(Server.filesystem).listFiles();
 		return Stream.of(match).map(File::getName).toArray(String[]::new);
 	}
 

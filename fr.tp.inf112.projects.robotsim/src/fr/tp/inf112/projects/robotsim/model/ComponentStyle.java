@@ -2,6 +2,9 @@ package fr.tp.inf112.projects.robotsim.model;
 
 import java.io.Serializable;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import fr.tp.inf112.projects.canvas.model.Color;
 import fr.tp.inf112.projects.canvas.model.Style;
 import fr.tp.inf112.projects.canvas.model.Stroke;
@@ -23,12 +26,16 @@ public class ComponentStyle implements Style, Stroke, Serializable {
 
     public final static float[] DEFAULT_DASH_PATTERN = {4.0f};
 
+    @JsonProperty("backgroundColor")
     private Color backgroundColor;
     
+    @JsonProperty("lineColor")
     private Color lineColor;
 
+    @JsonProperty("lineThickness")
     private float lineThickness;
     
+    @JsonProperty("dashPattern")
     final float[] dashPattern;
 	
 	public ComponentStyle() {
@@ -63,7 +70,7 @@ public class ComponentStyle implements Style, Stroke, Serializable {
 		return lineColor;
 	}
 
-
+	@JsonIgnore
 	@Override
 	public Stroke getStroke() {
 		return this;

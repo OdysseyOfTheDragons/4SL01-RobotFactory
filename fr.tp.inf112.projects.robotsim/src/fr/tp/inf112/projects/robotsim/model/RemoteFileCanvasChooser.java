@@ -33,7 +33,7 @@ public class RemoteFileCanvasChooser extends FileCanvasChooser {
 			JFrame frame = new JFrame();
 			String filename = JOptionPane.showInputDialog(frame, "Please type in the file path");
 			File file = new File(filename);
-			return Server.filesystem + file.getName();
+			return /*Server.filesystem +*/ file.getName();
 		}
 
 		if (this.remoteMgr == null) {
@@ -48,6 +48,6 @@ public class RemoteFileCanvasChooser extends FileCanvasChooser {
 
 		if (filename == null) { return null; }
 
-		return Server.filesystem + (String) filename;
+		return /*Server.filesystem +*/ (String) filename;
 	}
 }
