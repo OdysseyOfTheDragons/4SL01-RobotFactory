@@ -30,7 +30,8 @@ public class Controller {
 		// If the factory is already running, we don't restart it
 		for (Factory factory : this.running) {
 			if (factory.getId().equals(id)) {
-				LOGGER.info("Factory is already running.");
+				LOGGER.info("Factory already loaded.");
+				factory.startSimulation();
 				return true;
 			}
 		}
@@ -41,14 +42,14 @@ public class Controller {
 			this.running.add(factory);
 			LOGGER.info("Starting factory " + factory.getId());
 		} catch (IOException _ex) {
-			LOGGER.severe("/start/" + id + " failed");
+			LOGGER.severe("/start/" + id + " failed: " + _ex);
 			return false;
 		}
 		
 		return true;
 	}
 	
-	@GetMapping("/stop")
+	@GetMapping("/stop/{id}")
 	public boolean stop(@PathVariable String id) {
 		LOGGER.info("/stop/" + id);
 		
@@ -57,9 +58,9 @@ public class Controller {
 			if (factory.getId().equals(id)) {
 				found = factory;
 				
-				// We need to remove the factory and stop it
+				// We need to stop the factory
 				factory.stopSimulation();
-				this.running.remove(factory);
+				//this.running.remove(factory);
 				break;
 			}
 		}
@@ -73,7 +74,7 @@ public class Controller {
 		try {
 			remoteManager.persist(found);
 		} catch (IOException _ex) {
-			LOGGER.info("/stop/" + id + " failed");
+			LOGGER.info("/stop/" + id + " failed: " + _ex);
 			return false;
 		}
 		
@@ -81,17 +82,17 @@ public class Controller {
 	}
 	
 	@GetMapping("/get/{id}")
-	public Factory get(@PathVariable String id) {
-		LOGGER.info("/retrieve/" + id);
+	public String get(@PathVariable String id) {
+		//LOGGER.info("/get/" + id);
 		
 		for (Factory factory : this.running) {
-			LOGGER.info("retrieve => " + factory.getId() + " | " + factory.getId().equals(id));
+			//LOGGER.info("get => " + factory.getId() + " | " + factory.getId().equals(id));
 			if (factory.getId().equals(id)) {
-				return factory;
+				return ObjectMapperConfig.objectMapper.writeValueAsString(factory);
 			}
 		}
 		
-		LOGGER.info("/retrieve/" + id + " not found");
-		return null;
+		LOGGER.info("/get/" + id + " not found");
+		return ObjectMapperConfig.objectMapper.writeValueAsString(null);
 	}
 }

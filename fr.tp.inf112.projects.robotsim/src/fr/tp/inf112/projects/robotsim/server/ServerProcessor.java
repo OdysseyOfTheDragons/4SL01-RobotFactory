@@ -33,7 +33,12 @@ public class ServerProcessor implements Runnable {
 	 * @param factory - the factory to save
 	 */
 	private void persist(Canvas canvas) throws IOException {
-		this.factoryPersistenceMgr.persist(canvas);
+		try {
+			this.factoryPersistenceMgr.persist(canvas);
+		} catch (IOException ex) {
+			LOGGER.severe("Persist canvas failed");
+			throw ex;
+		}
 	}
 
 	/**
@@ -42,13 +47,18 @@ public class ServerProcessor implements Runnable {
 	 * @param filename - the file that stored the factory
 	 */
 	private Canvas read(String filename) throws IOException {
-		return this.factoryPersistenceMgr.read(filename);
+		try {
+			return this.factoryPersistenceMgr.read(filename);
+		} catch (IOException ex) {
+			LOGGER.severe("Read canvas failed");
+			throw ex;
+		}
 	}
 
 	/**
 	 * Browses the saved canvas around the server.
 	 */
-	private String[] browse() throws IOException {
+	private String[] browse() {
 		File[] match = new File(Server.filesystem).listFiles();
 		return Stream.of(match).map(File::getName).toArray(String[]::new);
 	}

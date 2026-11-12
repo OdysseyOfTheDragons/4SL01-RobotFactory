@@ -86,7 +86,7 @@ public class SimulatorApplication {
 	        public void run() {
 				final RemoteFileCanvasChooser canvasChooser = new RemoteFileCanvasChooser("factory", "Puck Factory");
 				final RemoteFactoryPersistenceManager remoteMgr = new RemoteFactoryPersistenceManager(canvasChooser);
-				final Component factoryViewer = new CanvasViewer(new SimulatorController(factory, remoteMgr));
+				final Component factoryViewer = new CanvasViewer(new RemoteSimulatorController(remoteMgr));
 				canvasChooser.setViewer(factoryViewer);
 				canvasChooser.setRemotePersistenceManager(remoteMgr);
 				//new CanvasViewer(factory);

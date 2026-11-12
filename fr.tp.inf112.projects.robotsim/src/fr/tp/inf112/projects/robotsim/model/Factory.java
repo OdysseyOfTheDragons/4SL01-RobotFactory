@@ -50,7 +50,7 @@ public class Factory extends Component implements Canvas, Observable {
 		this.simulationStarted = false;
 	}
 	
-	protected List<Observer> getObservers() {
+	public List<Observer> getObservers() {
 		if (this.observers == null) {
 			this.observers = new ArrayList<>();
 		}
@@ -68,7 +68,7 @@ public class Factory extends Component implements Canvas, Observable {
 		return this.getObservers().remove(observer);
 	}
 	
-	protected void notifyObservers() {
+	public void notifyObservers() {
 		for (final Observer observer : this.getObservers()) {
 			observer.modelChanged();
 		}
