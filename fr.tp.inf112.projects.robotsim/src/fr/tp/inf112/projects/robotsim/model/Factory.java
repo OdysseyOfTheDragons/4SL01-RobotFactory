@@ -8,7 +8,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import fr.tp.inf112.projects.canvas.controller.Observable;
 import fr.tp.inf112.projects.canvas.controller.Observer;
 import fr.tp.inf112.projects.canvas.model.Canvas;
 import fr.tp.inf112.projects.canvas.model.Figure;
@@ -16,23 +15,21 @@ import fr.tp.inf112.projects.canvas.model.Style;
 import fr.tp.inf112.projects.robotsim.model.shapes.PositionedShape;
 import fr.tp.inf112.projects.robotsim.model.shapes.RectangularShape;
 
-public class Factory extends Component implements Canvas, Observable {
-
+public class Factory extends Component implements Canvas, FactoryModelChangedNotifier {
 	private static final long serialVersionUID = 5156526483612458192L;
-	
 	private static final ComponentStyle DEFAULT = new ComponentStyle(5.0f);
 
 	@JsonManagedReference("factoryComponents")
     private final List<Component> components;
-
-    @JsonIgnore
-	private transient List<Observer> observers;
 
     @JsonProperty("started")
 	private transient boolean simulationStarted;
 	
     @JsonProperty("resolution")
 	private int pathResolution;
+    
+    @JsonIgnore
+    private transient FactoryModelChangedNotifier notifier;
 
     public Factory() {
     	this(0, 0, null, 0);
@@ -46,32 +43,34 @@ public class Factory extends Component implements Canvas, Observable {
 		
 		this.pathResolution = pathResolution;
 		this.components = new ArrayList<>();
-		this.observers = null;
+		this.notifier = null;
 		this.simulationStarted = false;
 	}
 	
-	public List<Observer> getObservers() {
-		if (this.observers == null) {
-			this.observers = new ArrayList<>();
+	private FactoryModelChangedNotifier getNotifier() {
+		if (notifier == null) {
+			notifier = new LocalModelChangeNotifier();
 		}
 		
-		return this.observers;
+		return notifier;
 	}
 
 	@Override
 	public boolean addObserver(Observer observer) {
-		return this.getObservers().add(observer);
+		return getNotifier().addObserver(observer);
 	}
 
 	@Override
 	public boolean removeObserver(Observer observer) {
-		return this.getObservers().remove(observer);
+		return getNotifier().removeObserver(observer);
 	}
 	
 	public void notifyObservers() {
-		for (final Observer observer : this.getObservers()) {
-			observer.modelChanged();
-		}
+		getNotifier().notifyObservers();
+	}
+	
+	public List<Observer> getObservers() {
+		return getNotifier().getObservers();
 	}
 	
 	public boolean addComponent(final Component component) {
@@ -83,7 +82,7 @@ public class Factory extends Component implements Canvas, Observable {
 		
 		return false;
 	}
-
+	
 	public boolean removeComponent(final Component component) {
 		if (this.components.remove(component)) {
 			this.notifyObservers();
