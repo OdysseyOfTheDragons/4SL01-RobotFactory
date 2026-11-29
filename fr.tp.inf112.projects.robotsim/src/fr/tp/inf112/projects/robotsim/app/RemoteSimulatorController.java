@@ -33,9 +33,7 @@ public class RemoteSimulatorController extends SimulatorController {
 			
 			final HttpClient httpClient = HttpClient.newHttpClient();
 			final HttpRequest httpRequest = HttpRequest.newBuilder().uri(uri).GET().build();
-			System.out.println("Sent");
 			final HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
-			System.out.println("Received");
 			return response;
 		} catch (URISyntaxException | InterruptedException | IOException ex) {
 			return null;
@@ -43,14 +41,13 @@ public class RemoteSimulatorController extends SimulatorController {
 	}
 	
 	private boolean start(String name) {
-		System.out.println("start()");
 		final HttpResponse<String> response = request(START, name);
 		
 		if (response == null) {
 			return false;
 		}
 		
-		System.out.println(response);
+		LOGGER.info("start() => " + response);
 		return true;
 	}
 	
@@ -61,38 +58,24 @@ public class RemoteSimulatorController extends SimulatorController {
 			return false;
 		}
 		
-		System.out.println(response);
+		LOGGER.info("stop() => " + response);
 		return true;
 	}
 	
 	private Factory get(String name) {
-		System.out.println("get()");
 		final HttpResponse<String> response = request(GET, name);
 		
 		if (response == null) {
 			return null;
 		}
 		
+		LOGGER.info("get() => " + response);
 		Factory factory = SimulationServiceUtils.objectMapper.readValue(response.body(), Factory.class);
-		System.out.println("decoded");
 		return factory;
 	}
 	
 	private void updateViewer() {
-//		try {
-//			while (((Factory) getCanvas()).isSimulationStarted()) {
-//				final Factory remote = get(getCanvas().getId());
-//				setCanvas(remote);
-//				
-//				Thread.sleep(100);
-//			}
-//		} catch (InterruptedException ex) {
-//			LOGGER.severe("updateViewer interrupted");
-//		}
-		
-		System.out.println("updateViewer()");
 		final FactorySimulationEventConsumer consumer = new FactorySimulationEventConsumer(this);
-		System.out.println(">consumeMessages");
 		consumer.consumeMessages();
 	}
 	
@@ -101,12 +84,11 @@ public class RemoteSimulatorController extends SimulatorController {
 	 */
 	@Override
 	public void startAnimation() {
-		System.out.println("startAnimation()");
+		LOGGER.info("Start animation");
 		final String id = getCanvas().getId();
 		
 		start(id);
 		setCanvas(get(id));
-		System.out.println(">updateViewer()");
 		updateViewer();
 	}
 	
@@ -115,6 +97,7 @@ public class RemoteSimulatorController extends SimulatorController {
 	 */
 	@Override
 	public void stopAnimation() {
+		LOGGER.info("Start animation");
 		stop(getCanvas().getId());
 		//((Factory) getCanvas()).stopSimulation();
 	}

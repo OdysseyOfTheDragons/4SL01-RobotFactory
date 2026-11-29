@@ -48,7 +48,7 @@ public class Controller {
 			// Start the factory.
 			factory.startSimulation();
 			this.running.add(factory);
-			LOGGER.info("Starting factory " + factory.getId());
+			LOGGER.info("Started factory " + factory.getId());
 		} catch (IOException _ex) {
 			LOGGER.severe("/start/" + id + " failed: " + _ex);
 			return false;
@@ -68,7 +68,8 @@ public class Controller {
 				
 				// We need to stop the factory
 				factory.stopSimulation();
-				//this.running.remove(factory);
+				this.running.remove(factory);
+				LOGGER.info("Stopped factory " + factory.getId());
 				break;
 			}
 		}
@@ -91,10 +92,9 @@ public class Controller {
 	
 	@GetMapping("/get/{id}")
 	public String get(@PathVariable String id) {
-		//LOGGER.info("/get/" + id);
+		LOGGER.info("/get/" + id);
 		
 		for (Factory factory : this.running) {
-			//LOGGER.info("get => " + factory.getId() + " | " + factory.getId().equals(id));
 			if (factory.getId().equals(id)) {
 				return SimulationServiceUtils.objectMapper.writeValueAsString(factory);
 			}

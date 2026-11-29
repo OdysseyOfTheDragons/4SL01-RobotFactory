@@ -23,6 +23,10 @@ public class Server {
 			ServerSocket serverSocket = new ServerSocket(PORT);
 		) {
 			LOGGER.info("Server ready...");
+			
+			// This one needs to be printed to stdout, so the Launch Group
+			// from Eclipse knows that the server is ready, and can launch
+			// Spring boot.
 			System.out.println("Server ready...");
 
 			do {
