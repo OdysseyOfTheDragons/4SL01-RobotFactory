@@ -1,45 +1,45 @@
-[2026-11-12T16:10:24.394+0100][gc,init] CardTable entry size: 512
-[2026-11-12T16:10:24.394+0100][gc     ] Using G1
-[2026-11-12T16:10:24.396+0100][gc,init] Version: 25.0.5+8-1-deb13u1-Debian (release)
-[2026-11-12T16:10:24.396+0100][gc,init] CPUs: 16 total, 16 available
-[2026-11-12T16:10:24.396+0100][gc,init] Memory: 31447M
-[2026-11-12T16:10:24.396+0100][gc,init] Large Page Support: Disabled
-[2026-11-12T16:10:24.397+0100][gc,init] NUMA Support: Disabled
-[2026-11-12T16:10:24.397+0100][gc,init] Compressed Oops: Enabled (32-bit)
-[2026-11-12T16:10:24.397+0100][gc,init] Heap Region Size: 1M
-[2026-11-12T16:10:24.397+0100][gc,init] Heap Min Capacity: 512M
-[2026-11-12T16:10:24.397+0100][gc,init] Heap Initial Capacity: 512M
-[2026-11-12T16:10:24.397+0100][gc,init] Heap Max Capacity: 512M
-[2026-11-12T16:10:24.397+0100][gc,init] Pre-touch: Disabled
-[2026-11-12T16:10:24.397+0100][gc,init] Parallel Workers: 13
-[2026-11-12T16:10:24.397+0100][gc,init] Concurrent Workers: 3
-[2026-11-12T16:10:24.397+0100][gc,init] Concurrent Refinement Workers: 13
-[2026-11-12T16:10:24.397+0100][gc,init] Periodic GC: Disabled
-[2026-11-12T16:10:24.399+0100][gc,metaspace] CDS archive(s) mapped at: [0x000000008b000000-0x000000008bd92000-0x000000008bd92000), size 14229504, SharedBaseAddress: 0x000000008b000000, ArchiveRelocationMode: 1.
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Compressed class space mapped at: 0x000000008c000000-0x00000000cc000000, reserved size: 1073741824
-[2026-11-12T16:10:24.399+0100][gc,metaspace] UseCompressedClassPointers 1, UseCompactObjectHeaders 0
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Narrow klass pointer bits 32, Max shift 3
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Narrow klass base: 0x000000008b000000, Narrow klass shift: 0
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Encoding Range: [0x000000008b000000 - 0x000000018b000000), (4294967296 bytes)
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Klass Range:    [0x000000008b001000 - 0x00000000cc000000), (1090514944 bytes)
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Klass ID Range:  [4096 - 1090519033) (1090514937)
-[2026-11-12T16:10:24.399+0100][gc,metaspace] Protection zone: [0x000000008b000000 - 0x000000008b001000), (4096 bytes)
-[2026-11-12T16:10:24.841+0100][gc,start    ] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
-[2026-11-12T16:10:24.842+0100][gc,task     ] GC(0) Using 12 workers of 13 for evacuation
-[2026-11-12T16:10:24.852+0100][gc,phases   ] GC(0)   Pre Evacuate Collection Set: 0.07ms
-[2026-11-12T16:10:24.852+0100][gc,phases   ] GC(0)   Merge Heap Roots: 0.02ms
-[2026-11-12T16:10:24.852+0100][gc,phases   ] GC(0)   Evacuate Collection Set: 9.99ms
-[2026-11-12T16:10:24.852+0100][gc,phases   ] GC(0)   Post Evacuate Collection Set: 0.26ms
-[2026-11-12T16:10:24.852+0100][gc,phases   ] GC(0)   Other: 0.78ms
-[2026-11-12T16:10:24.852+0100][gc,heap     ] GC(0) Eden regions: 25->0(21)
-[2026-11-12T16:10:24.852+0100][gc,heap     ] GC(0) Survivor regions: 0->4(4)
-[2026-11-12T16:10:24.852+0100][gc,heap     ] GC(0) Old regions: 2->7
-[2026-11-12T16:10:24.852+0100][gc,heap     ] GC(0) Humongous regions: 0->0
-[2026-11-12T16:10:24.852+0100][gc,metaspace] GC(0) Metaspace: 7191K(7360K)->7191K(7360K) NonClass: 6434K(6528K)->6434K(6528K) Class: 756K(832K)->756K(832K)
-[2026-11-12T16:10:24.852+0100][gc          ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 26M->9M(512M) 11.592ms
-[2026-11-12T16:10:24.852+0100][gc,cpu      ] GC(0) User=0.03s Sys=0.08s Real=0.01s
-[2026-11-12T16:13:55.102+0100][gc,exit     ] Heap
-[2026-11-12T16:13:55.102+0100][gc,exit     ]  garbage-first heap   total reserved 524288K, committed 524288K, used 14245K [0x00000000e0000000, 0x0000000100000000)
-[2026-11-12T16:13:55.102+0100][gc,exit     ]   region size 1024K, 9 young (9216K), 4 survivors (4096K)
-[2026-11-12T16:13:55.102+0100][gc,exit     ]  Metaspace       used 7971K, committed 8192K, reserved 1114112K
-[2026-11-12T16:13:55.102+0100][gc,exit     ]   class space    used 852K, committed 960K, reserved 1048576K
+[2026-11-29T14:00:42.313+0100][gc,init] CardTable entry size: 512
+[2026-11-29T14:00:42.313+0100][gc     ] Using G1
+[2026-11-29T14:00:42.316+0100][gc,init] Version: 25.0.5.1+2-1-deb13u1-Debian (release)
+[2026-11-29T14:00:42.316+0100][gc,init] CPUs: 16 total, 16 available
+[2026-11-29T14:00:42.316+0100][gc,init] Memory: 31447M
+[2026-11-29T14:00:42.316+0100][gc,init] Large Page Support: Disabled
+[2026-11-29T14:00:42.316+0100][gc,init] NUMA Support: Disabled
+[2026-11-29T14:00:42.316+0100][gc,init] Compressed Oops: Enabled (32-bit)
+[2026-11-29T14:00:42.316+0100][gc,init] Heap Region Size: 1M
+[2026-11-29T14:00:42.316+0100][gc,init] Heap Min Capacity: 512M
+[2026-11-29T14:00:42.316+0100][gc,init] Heap Initial Capacity: 512M
+[2026-11-29T14:00:42.316+0100][gc,init] Heap Max Capacity: 512M
+[2026-11-29T14:00:42.316+0100][gc,init] Pre-touch: Disabled
+[2026-11-29T14:00:42.316+0100][gc,init] Parallel Workers: 13
+[2026-11-29T14:00:42.316+0100][gc,init] Concurrent Workers: 3
+[2026-11-29T14:00:42.316+0100][gc,init] Concurrent Refinement Workers: 13
+[2026-11-29T14:00:42.316+0100][gc,init] Periodic GC: Disabled
+[2026-11-29T14:00:42.319+0100][gc,metaspace] CDS archive(s) mapped at: [0x000000006d000000-0x000000006dd92000-0x000000006dd92000), size 14229504, SharedBaseAddress: 0x000000006d000000, ArchiveRelocationMode: 1.
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Compressed class space mapped at: 0x000000006e000000-0x00000000ae000000, reserved size: 1073741824
+[2026-11-29T14:00:42.319+0100][gc,metaspace] UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Narrow klass pointer bits 32, Max shift 3
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Narrow klass base: 0x000000006d000000, Narrow klass shift: 0
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Encoding Range: [0x000000006d000000 - 0x000000016d000000), (4294967296 bytes)
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Klass Range:    [0x000000006d001000 - 0x00000000ae000000), (1090514944 bytes)
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Klass ID Range:  [4096 - 1090519033) (1090514937)
+[2026-11-29T14:00:42.319+0100][gc,metaspace] Protection zone: [0x000000006d000000 - 0x000000006d001000), (4096 bytes)
+[2026-11-29T14:00:42.663+0100][gc,start    ] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-11-29T14:00:42.663+0100][gc,task     ] GC(0) Using 12 workers of 13 for evacuation
+[2026-11-29T14:00:42.673+0100][gc,phases   ] GC(0)   Pre Evacuate Collection Set: 0.07ms
+[2026-11-29T14:00:42.673+0100][gc,phases   ] GC(0)   Merge Heap Roots: 0.02ms
+[2026-11-29T14:00:42.673+0100][gc,phases   ] GC(0)   Evacuate Collection Set: 9.22ms
+[2026-11-29T14:00:42.673+0100][gc,phases   ] GC(0)   Post Evacuate Collection Set: 0.32ms
+[2026-11-29T14:00:42.673+0100][gc,phases   ] GC(0)   Other: 0.68ms
+[2026-11-29T14:00:42.673+0100][gc,heap     ] GC(0) Eden regions: 25->0(21)
+[2026-11-29T14:00:42.673+0100][gc,heap     ] GC(0) Survivor regions: 0->4(4)
+[2026-11-29T14:00:42.673+0100][gc,heap     ] GC(0) Old regions: 2->7
+[2026-11-29T14:00:42.673+0100][gc,heap     ] GC(0) Humongous regions: 0->0
+[2026-11-29T14:00:42.673+0100][gc,metaspace] GC(0) Metaspace: 7194K(7360K)->7194K(7360K) NonClass: 6436K(6528K)->6436K(6528K) Class: 757K(832K)->757K(832K)
+[2026-11-29T14:00:42.673+0100][gc          ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 26M->9M(512M) 10.787ms
+[2026-11-29T14:00:42.673+0100][gc,cpu      ] GC(0) User=0.03s Sys=0.08s Real=0.01s
+[2026-11-29T14:00:58.093+0100][gc,exit     ] Heap
+[2026-11-29T14:00:58.094+0100][gc,exit     ]  garbage-first heap   total reserved 524288K, committed 524288K, used 18763K [0x00000000e0000000, 0x0000000100000000)
+[2026-11-29T14:00:58.094+0100][gc,exit     ]   region size 1024K, 14 young (14336K), 4 survivors (4096K)
+[2026-11-29T14:00:58.094+0100][gc,exit     ]  Metaspace       used 8677K, committed 8896K, reserved 1114112K
+[2026-11-29T14:00:58.094+0100][gc,exit     ]   class space    used 926K, committed 1024K, reserved 1048576K

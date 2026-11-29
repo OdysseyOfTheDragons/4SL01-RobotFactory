@@ -23,6 +23,7 @@ public class Server {
 			ServerSocket serverSocket = new ServerSocket(PORT);
 		) {
 			LOGGER.info("Server ready...");
+			System.out.println("Server ready...");
 
 			do {
 				try {

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import fr.tp.inf112.projects.robotsim.model.Factory;
+import fr.tp.inf112.projects.robotsim.model.FactoryModelChangedNotifier;
 import fr.tp.inf112.projects.robotsim.model.RemoteFactoryPersistenceManager;
 import fr.tp.inf112.projects.robotsim.model.RemoteFileCanvasChooser;
 
@@ -38,6 +39,12 @@ public class Controller {
 		
 		try {
 			Factory factory = (Factory) remoteManager.read(id);
+			
+			// Set the notifier as a Kafka notifier.
+			final FactoryModelChangedNotifier notifier = new KafkaFactoryModelChangeNotifier(factory);
+			factory.setNotifier(notifier);
+			
+			// Start the factory.
 			factory.startSimulation();
 			this.running.add(factory);
 			LOGGER.info("Starting factory " + factory.getId());
@@ -88,7 +95,7 @@ public class Controller {
 		for (Factory factory : this.running) {
 			//LOGGER.info("get => " + factory.getId() + " | " + factory.getId().equals(id));
 			if (factory.getId().equals(id)) {
-				return ObjectMapperConfig.objectMapper.writeValueAsString(factory);
+				return SimulationServiceConfig.objectMapper.writeValueAsString(factory);
 			}
 		}
 		

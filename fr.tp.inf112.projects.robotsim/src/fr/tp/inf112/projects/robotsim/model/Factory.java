@@ -54,6 +54,10 @@ public class Factory extends Component implements Canvas, FactoryModelChangedNot
 		
 		return notifier;
 	}
+	
+	public void setNotifier(FactoryModelChangedNotifier notifier) {
+		this.notifier = notifier;
+	}
 
 	@Override
 	public boolean addObserver(Observer observer) {

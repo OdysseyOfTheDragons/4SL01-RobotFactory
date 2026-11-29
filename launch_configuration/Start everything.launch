@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="org.eclipse.debug.core.groups.GroupLaunchConfigurationType">
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.0.action" value="OUTPUT_REGEXP"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.0.actionParam" value="(org.apache.zookeeper.server.ZooKeeperServer)"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.0.adoptIfRunning" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.0.enabled" value="true"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.0.mode" value="run"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.0.name" value="Kafka Zookeeper"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.1.action" value="OUTPUT_REGEXP"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.1.actionParam" value="INFO \[KafkaServer id=[0-9]+\] started"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.1.adoptIfRunning" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.1.enabled" value="true"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.1.mode" value="run"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.1.name" value="Kafka Broker"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.2.action" value="OUTPUT_REGEXP"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.2.actionParam" value="Server ready"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.2.adoptIfRunning" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.2.enabled" value="true"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.2.mode" value="run"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.2.name" value="Persistence Server"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.3.action" value="OUTPUT_REGEXP"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.3.actionParam" value="Started Application"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.3.adoptIfRunning" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.3.enabled" value="true"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.3.mode" value="run"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.3.name" value="Server"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.4.action" value="NONE"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.4.adoptIfRunning" value="false"/>
+    <booleanAttribute key="org.eclipse.debug.core.launchGroup.4.enabled" value="true"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.4.mode" value="inherit"/>
+    <stringAttribute key="org.eclipse.debug.core.launchGroup.4.name" value="SimulatorApplication"/>
+    <stringAttribute key="org.eclipse.debug.core.terminate.timestamp" value="1795957940893"/>
+</launchConfiguration>

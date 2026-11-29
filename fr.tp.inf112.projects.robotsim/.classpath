@@ -14,5 +14,15 @@
 	<classpathentry kind="lib" path="/home/alexandre/.m2/repository/tools/jackson/core/jackson-core/3.1.5/jackson-core-3.1.5.jar"/>
 	<classpathentry kind="lib" path="/home/alexandre/.m2/repository/tools/jackson/core/jackson-databind/3.1.5/jackson-databind-3.1.5.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/6"/>
+	<classpathentry kind="lib" path="/home/alexandre/.m2/repository/org/springframework/kafka/spring-kafka/4.1.1/spring-kafka-4.1.1.jar" sourcepath="/home/alexandre/.m2/repository/org/springframework/kafka/spring-kafka/4.1.1/spring-kafka-4.1.1-sources.jar">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="maven.groupId" value="org.springframework.kafka"/>
+			<attribute name="maven.artifactId" value="spring-kafka"/>
+			<attribute name="maven.version" value="4.1.1"/>
+			<attribute name="maven.scope" value="compile"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="/mnt/alexandre/Shared/school/2A/4SL01/RobotFactory/kafka/libs/kafka-clients-3.9.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
