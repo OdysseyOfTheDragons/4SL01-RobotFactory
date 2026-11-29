@@ -43,11 +43,11 @@ public class Robot extends Component {
 	@JsonIgnore
 	private transient Iterator<Position> currentPathPositionsIter;
 	
-	@JsonIgnore
-	private transient boolean blocked;
+	@JsonProperty("blocked")
+	private boolean blocked;
 	
-	@JsonIgnore
-	private transient boolean livelocked;
+	@JsonProperty("livelocked")
+	private boolean livelocked;
 	
 	@JsonProperty("blockedPos")
 	private Position blockedTargetPosition;

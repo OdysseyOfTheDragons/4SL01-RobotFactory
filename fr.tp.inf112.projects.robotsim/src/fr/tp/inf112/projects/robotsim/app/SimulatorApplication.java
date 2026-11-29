@@ -37,6 +37,8 @@ public class SimulatorApplication {
 		
 		// Generate a new factory when the client initialises.
 		/*
+		final FACTORY_NAME = "CHOOSE_NAME.factory";
+		
 		final Factory factory = new Factory(200, 200, "Simple Test Puck Factory", 5);
 		final Room room1 = new Room(factory, new RectangularShape(20, 20, 75, 75), "Production Room 1");
 		new Door(room1, Room.WALL.BOTTOM, 10, 20, true, "Entrance");
@@ -85,7 +87,7 @@ public class SimulatorApplication {
 		
 		final RemoteFileCanvasChooser canvasChooser = new RemoteFileCanvasChooser("factory", "Puck Factory");
 		final RemoteFactoryPersistenceManager remoteMgr = new RemoteFactoryPersistenceManager(canvasChooser);
-		factory.setId("default.factory");
+		factory.setId(FACTORY_NAME);
 		try {
 			remoteMgr.persist(factory);
 		} catch (IOException e) {}

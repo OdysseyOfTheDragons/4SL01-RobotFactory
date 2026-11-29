@@ -23,6 +23,9 @@ public class RemoteSimulatorController extends SimulatorController {
 	private static String STOP = "stop";
 	private static String GET = "get";
 	
+	/** Update the viewer only if the current factory is the same. */
+	private String currentFactory = null;
+	
 	public RemoteSimulatorController(final CanvasPersistenceManager persistenceManager) {
 		super(null, persistenceManager);
 	}
@@ -86,6 +89,7 @@ public class RemoteSimulatorController extends SimulatorController {
 	public void startAnimation() {
 		LOGGER.info("Start animation");
 		final String id = getCanvas().getId();
+		this.currentFactory = id;
 		
 		start(id);
 		setCanvas(get(id));
@@ -103,6 +107,18 @@ public class RemoteSimulatorController extends SimulatorController {
 	}
 	
 	/**
+	 * Like {@link setCanvas} but doesn't change the viewer
+	 * if this isn't the factory running.
+	 */
+	public void setCanvasOrNot(final Canvas canvasModel) {
+		if (!canvasModel.getId().equals(this.currentFactory)) {
+			return;
+		}
+		
+		this.setCanvas(canvasModel);
+	}
+	
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override
@@ -114,6 +130,7 @@ public class RemoteSimulatorController extends SimulatorController {
 		
 		final List<Observer> observers = ((Factory) getCanvas()).getObservers();
 		super.setCanvas(canvasModel);
+		this.currentFactory = canvasModel.getId();
 		
 		for (final Observer observer : observers) {
 			((Factory) getCanvas()).addObserver(observer);

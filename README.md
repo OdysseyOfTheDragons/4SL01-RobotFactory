@@ -1,5 +1,16 @@
 # Robot Simulation
 
+This is the version of the project for Alexandre Conseil.
+
+## Small warning
+
+Sometimes, when starting an animation, it takes a little while (a few dozen
+seconds). But it ends up starting.
+
+I spent a lot of time trying to debug what seemed like a bug (nothing was
+happening), when in fact, waiting was the solution. It may be my computer
+that is slow, but in case it does happen, please wait a bit.
+
 ## Launch configurations
 
 To have the launch configurations, please go to Run > Run Configurations, and

@@ -45,7 +45,7 @@ public class FactorySimulationEventConsumer {
 					// Read the factory.
 					final Factory factory =
 							SimulationServiceUtils.objectMapper.readValue(record.value(), Factory.class);
-					this.controller.setCanvas(factory);
+					this.controller.setCanvasOrNot(factory);
 				}
 			}
 		} finally {
