@@ -14,6 +14,7 @@ import fr.tp.inf112.projects.robotsim.model.Factory;
 import fr.tp.inf112.projects.robotsim.model.FactoryModelChangedNotifier;
 import fr.tp.inf112.projects.robotsim.model.RemoteFactoryPersistenceManager;
 import fr.tp.inf112.projects.robotsim.model.RemoteFileCanvasChooser;
+import fr.tp.inf112.projects.robotsim.model.SimulationServiceUtils;
 
 @RestController
 @RequestMapping("/")
@@ -95,11 +96,11 @@ public class Controller {
 		for (Factory factory : this.running) {
 			//LOGGER.info("get => " + factory.getId() + " | " + factory.getId().equals(id));
 			if (factory.getId().equals(id)) {
-				return SimulationServiceConfig.objectMapper.writeValueAsString(factory);
+				return SimulationServiceUtils.objectMapper.writeValueAsString(factory);
 			}
 		}
 		
 		LOGGER.info("/get/" + id + " not found");
-		return ObjectMapperConfig.objectMapper.writeValueAsString(null);
+		return SimulationServiceUtils.objectMapper.writeValueAsString(null);
 	}
 }

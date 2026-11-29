@@ -14,6 +14,7 @@ import fr.tp.inf112.projects.canvas.controller.Observer;
 import fr.tp.inf112.projects.robotsim.model.Factory;
 import fr.tp.inf112.projects.robotsim.model.FactoryModelChangedNotifier;
 import fr.tp.inf112.projects.robotsim.model.LocalModelChangeNotifier;
+import fr.tp.inf112.projects.robotsim.model.SimulationServiceUtils;
 
 public class KafkaFactoryModelChangeNotifier implements FactoryModelChangedNotifier {
 	private Factory factory;
@@ -23,7 +24,7 @@ public class KafkaFactoryModelChangeNotifier implements FactoryModelChangedNotif
 	
 	public KafkaFactoryModelChangeNotifier(Factory factory) {
 		this.factory = factory;
-		TopicBuilder.name("simulation-" + factory.getId()).build();
+		TopicBuilder.name(SimulationServiceUtils.getTopicName(factory)).build();
 	}
 
 	@Override
@@ -44,7 +45,7 @@ public class KafkaFactoryModelChangeNotifier implements FactoryModelChangedNotif
 	@Override
 	public void notifyObservers() {
 		final Message<Factory> factoryMessage = MessageBuilder.withPayload(this.factory)
-				.setHeader(KafkaHeaders.TOPIC, "simulation-" + this.factory.getId())
+				.setHeader(KafkaHeaders.TOPIC, SimulationServiceUtils.getTopicName(this.factory))
 				.build();
 		
 		final CompletableFuture<SendResult<String, Factory>> sendResult =
