@@ -80,12 +80,16 @@ public class Controller {
 			return false;
 		}
 		
+		// If I close the viewer not wanting to save the factory,
+		// it shouldn't be saved automatically either way.
+		/*
 		try {
 			remoteManager.persist(found);
 		} catch (IOException _ex) {
 			LOGGER.info("/stop/" + id + " failed: " + _ex);
 			return false;
 		}
+		*/
 		
 		return true;
 	}

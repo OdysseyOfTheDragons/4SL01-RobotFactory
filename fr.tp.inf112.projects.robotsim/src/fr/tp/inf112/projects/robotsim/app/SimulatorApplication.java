@@ -1,6 +1,7 @@
 package fr.tp.inf112.projects.robotsim.app;
 
 import java.awt.Component;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.logging.Logger;
 
@@ -34,6 +35,8 @@ public class SimulatorApplication {
 		
 		LOGGER.config("With parameters " + Arrays.toString(args) + ".");
 		
+		// Generate a new factory when the client initialises.
+		/*
 		final Factory factory = new Factory(200, 200, "Simple Test Puck Factory", 5);
 		final Room room1 = new Room(factory, new RectangularShape(20, 20, 75, 75), "Production Room 1");
 		new Door(room1, Room.WALL.BOTTOM, 10, 20, true, "Entrance");
@@ -79,6 +82,14 @@ public class SimulatorApplication {
 		robot2.addTargetComponent(machine1);
 		robot2.addTargetComponent(machine2);
 		robot2.addTargetComponent(conveyor1);
+		
+		final RemoteFileCanvasChooser canvasChooser = new RemoteFileCanvasChooser("factory", "Puck Factory");
+		final RemoteFactoryPersistenceManager remoteMgr = new RemoteFactoryPersistenceManager(canvasChooser);
+		factory.setId("default.factory");
+		try {
+			remoteMgr.persist(factory);
+		} catch (IOException e) {}
+		*/
 		
 		SwingUtilities.invokeLater(new Runnable() {
 			  
